@@ -786,19 +786,6 @@ body { min-height: 100vh !important; }
 .gdpr-note a { color: var(--accent-2) !important; }
 .form-error { background: rgba(239,68,68,0.08) !important; border: 1px solid rgba(239,68,68,0.2) !important; color: #fca5a5 !important; border-radius: var(--radius) !important; }
 
-.method-tab {
-  border: 1px solid var(--border-2) !important; border-radius: var(--radius) !important;
-  background: transparent !important; color: var(--text-3) !important;
-  font-family: var(--font-body) !important; font-size: 13px !important; font-weight: 500 !important;
-  transition: all 0.15s !important;
-}
-.method-tab:hover { border-color: var(--border-2) !important; color: var(--text) !important; background: var(--surface) !important; }
-.method-tab.active { border-color: var(--accent) !important; background: var(--accent-dim) !important; color: var(--accent-2) !important; }
-.phone-prefix { background: var(--surface-2) !important; border: 1px solid var(--border-2) !important; border-radius: var(--radius) !important; color: var(--text) !important; }
-.otp-input { font-family: var(--font-mono) !important; color: var(--text) !important; }
-.otp-back { color: var(--text-3) !important; }
-.otp-back:hover { color: var(--accent-2) !important; }
-.otp-hint { color: var(--text-3) !important; }
 .already-in-avatar { background: linear-gradient(135deg, var(--accent), var(--violet)) !important; border-color: var(--border) !important; }
 .already-in-name { font-family: var(--font-display) !important; color: var(--text) !important; }
 .already-in-email { color: var(--text-3) !important; }
@@ -842,3 +829,21 @@ footer { background: var(--bg-2) !important; }
   .btn-ghost { display: none !important; }
   .cats-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important; }
 }
+
+/* Mini footer on pages without a full footer */
+.mini-footer { border-top: 1px solid var(--border) !important; padding: 28px 16px !important; margin-top: 48px !important; text-align: center !important; font-size: 13px !important; color: var(--text-3) !important; }
+.mini-footer-links { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 8px 20px !important; margin-bottom: 10px !important; }
+.mini-footer-links a { color: var(--text-3) !important; text-decoration: none !important; }
+.mini-footer-links a:hover { color: var(--text) !important; }
+
+/* Consent notice under the Google button (signup and login) */
+.google-notice { font-size: 12px !important; line-height: 1.5 !important; color: var(--text-3) !important; margin: 10px 0 18px !important; }
+.google-notice a { color: var(--accent-2) !important; }
+.terms-row.has-error label { color: #fca5a5 !important; }
+
+/* Footer links: wrap whole labels instead of breaking them */
+.footer-links { flex-wrap: wrap !important; row-gap: 8px !important; }
+.footer-links a { white-space: nowrap !important; }
+
+/* Referral disclosure above the footer on pages that list codes */
+.referral-disclosure { max-width: 760px !important; margin: 40px auto 0 !important; padding: 0 16px !important; text-align: center !important; font-size: 12px !important; line-height: 1.6 !important; color: var(--text-3) !important; }

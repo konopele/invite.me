@@ -14,9 +14,7 @@
   <meta property="og:description" content="Codici invito e sconto condivisi dalla community." />
   <meta property="og:image"       content="https://invitebro.it/og-image.png" />
   <meta name="twitter:card"       content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500" rel="stylesheet"/>
+  <link rel="stylesheet" href="fonts.css"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
@@ -201,7 +199,7 @@
   <div class="merchant-grid" id="merchant-grid"></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="vendor/supabase-js-2.120.0.js"></script>
 <script src="supabase.js"></script>
 <script src="lang-switcher.js"></script>
 <script src="auth.js"></script>
@@ -453,5 +451,16 @@ LangSwitcher.init('lang-sw', state.lang, setLang);
 render();
 Auth.applyNavState();
 </script>
+<p class="referral-disclosure"></p>
+<script src="disclosure.js"></script>
+<footer class="mini-footer">
+  <div class="mini-footer-links">
+    <a href="tos.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="cookies.html">Cookie Policy</a>
+    <a href="privacy.html#contact">Contact</a>
+  </div>
+  <div class="mini-footer-copy">© 2026 InviteBro</div>
+</footer>
 </body>
 </html>

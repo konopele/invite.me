@@ -24,9 +24,7 @@
   <meta name="twitter:description" content="InviteBro è la piattaforma per condividere codici invito e link referral. Trova sconti verificati dalla community e guadagna bonus insieme." />
   <meta name="twitter:image"       content="https://invitebro.it/og-image.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts.css"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -50,16 +48,6 @@
     /* LANG SWITCHER — styles injected by lang-switcher.js */
 
     /* COOKIE BANNER */
-    #cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: var(--ink); color: #e8e2d8; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; z-index: 1000; font-size: 13px; transform: translateY(100%); animation: slideUp 0.6s 1.2s var(--ease-out-expo) forwards; }
-    @keyframes slideUp { to { transform: translateY(0); } }
-    #cookie-banner p { max-width: 640px; opacity: 0.85; }
-    #cookie-banner a { color: var(--gold); text-decoration: underline; }
-    .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
-    .btn-cookie { padding: 8px 20px; border-radius: 4px; font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; border: 1.5px solid transparent; transition: all 0.2s; }
-    .btn-cookie.accept { background: var(--rust); color: #fff; border-color: var(--rust); }
-    .btn-cookie.accept:hover { background: var(--rust-dim); }
-    .btn-cookie.decline { background: transparent; color: #e8e2d8; border-color: #555; }
-    .btn-cookie.decline:hover { border-color: #aaa; }
 
     /* NAV */
     nav { position: sticky; top: 0; z-index: 100; background: rgba(245,240,232,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
@@ -244,13 +232,6 @@
 <body>
 
   <!-- COOKIE BANNER -->
-  <div id="cookie-banner" role="dialog" aria-label="Cookie consent">
-    <p data-i18n="cookie_text"></p>
-    <div class="cookie-actions">
-      <button class="btn-cookie decline" onclick="closeBanner()" data-i18n="cookie_decline"></button>
-      <button class="btn-cookie accept" onclick="closeBanner()" data-i18n="cookie_accept"></button>
-    </div>
-  </div>
 
   <!-- NAV -->
   <nav>
@@ -464,12 +445,14 @@
   </section>
 
   <!-- FOOTER -->
+  <p class="referral-disclosure"></p>
+  <script src="disclosure.js"></script>
   <footer>
     <div class="footer-top">
       <div>
         <div class="footer-logo">Invite<span>Bro</span></div>
         <div class="footer-tagline" data-i18n="footer_tagline"></div>
-        <div class="footer-gdpr">🔒 GDPR Compliant · <span data-i18n="footer_hq"></span></div>
+        <div class="footer-gdpr">🔒 GDPR</div>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer_platform"></h4>
@@ -496,8 +479,7 @@
           <li><a href="tos.html" data-i18n="footer_tos"></a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="cookies.html">Cookie Policy</a></li>
-          <li><a href="#" data-i18n="footer_cookies"></a></li>
-          <li><a href="#" data-i18n="footer_dpo"></a></li>
+          <li><a href="privacy.html#contact" data-i18n="footer_dpo"></a></li>
         </ul>
       </div>
     </div>
@@ -506,7 +488,7 @@
         <a href="tos.html" data-i18n="footer_tos"></a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="cookies.html">Cookie Policy</a>
-        <a href="#" data-i18n="footer_report"></a>
+        <a href="tos.html#notice" data-i18n="footer_report"></a>
       </div>
       <div class="vat-notice" data-i18n="footer_vat"></div>
     </div>
@@ -552,7 +534,7 @@
   ]
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="vendor/supabase-js-2.120.0.js"></script>
 <script src="supabase.js"></script>
 <script src="lang-switcher.js"></script>
 <script src="auth.js"></script>
@@ -563,10 +545,6 @@
 const T = {
   en: {
     page_title: 'InviteBro — Community Promo & Invite Codes',
-    // cookie
-    cookie_text: 'We use cookies to improve your experience and for analytics, in compliance with <strong>GDPR</strong> and Italian Consumer Code. <a href="privacy.html">Read our Privacy Policy.</a>',
-    cookie_decline: 'Essential only',
-    cookie_accept: 'Accept all',
     // nav
     nav_codes: 'Promo Codes', nav_invites: 'Invites', nav_merchants: 'Merchants', nav_premium: 'Premium',
     nav_login: 'Log in', nav_signup: 'Sign up free', nav_logout: 'Log out', nav_explore: 'Explore codes',
@@ -614,17 +592,15 @@ const T = {
     // cta & footer
     cta_h2: 'Start saving<br/><em>today, for free.</em>', cta_btn: 'Create your account →',
     footer_tagline: 'The international community for earning referral rewards. Share invite codes, collect bonuses. Legally based in Italy.',
-    footer_hq: 'HQ: Milan, Italy', footer_platform: 'Platform', footer_verified: 'Verified Merchants', footer_new: 'New Codes',
+    footer_platform: 'Platform', footer_verified: 'Verified Merchants', footer_new: 'New Codes',
     footer_account: 'Account', footer_premium: 'Premium Plans', footer_mod: 'Become a moderator',
-    footer_legal_col: 'Legal', footer_tos: 'Terms of Service', footer_cookies: 'Cookie settings', footer_dpo: 'Contact & DPO',
+    footer_legal_col: 'Legal', footer_tos: 'Terms of Service', footer_cookies: 'Cookie settings', footer_dpo: 'Contact',
     footer_report: 'Report an issue',
-    footer_vat: '© 2026 InviteBro S.r.l. · P.IVA IT12345678901 · Prices include VAT (22%)',
+    footer_vat: '© 2026 InviteBro',
   },
 
   it: {
     page_title: 'InviteBro — Promo & Invite della Community',
-    cookie_text: 'Utilizziamo cookie per migliorare la tua esperienza e per scopi analitici, nel rispetto del <strong>GDPR</strong> e del Codice del Consumo italiano. <a href="#privacy">Leggi la nostra Privacy Policy.</a>',
-    cookie_decline: 'Solo essenziali', cookie_accept: 'Accetta tutti',
     nav_codes: 'Codici Promo', nav_invites: 'Inviti', nav_merchants: 'Merchant', nav_premium: 'Premium',
     nav_login: 'Accedi', nav_signup: 'Registrati gratis', nav_logout: 'Esci', nav_explore: 'Esplora codici',
     hero_eyebrow: 'Community internazionale · Guadagna premi referral',
@@ -664,17 +640,15 @@ const T = {
     trust6_title: 'Foro competente italiano', trust6_desc: 'Termini di Servizio e Privacy Policy redatti secondo la normativa italiana ed europea. Sede legale in Italia.',
     cta_h2: 'Inizia a risparmiare<br/><em>oggi, gratis.</em>', cta_btn: 'Crea il tuo account →',
     footer_tagline: 'La community internazionale per guadagnare con i referral. Condividi link di invito, incassa i bonus. Sede legale in Italia.',
-    footer_hq: 'Sede: Milano, Italia', footer_platform: 'Piattaforma', footer_verified: 'Merchant verificati', footer_new: 'Nuovi codici',
+    footer_platform: 'Piattaforma', footer_verified: 'Merchant verificati', footer_new: 'Nuovi codici',
     footer_account: 'Account', footer_premium: 'Piani Premium', footer_mod: 'Diventa moderatore',
-    footer_legal_col: 'Legale', footer_tos: 'Termini di Servizio', footer_cookies: 'Impostazioni cookie', footer_dpo: 'Contatti & DPO',
+    footer_legal_col: 'Legale', footer_tos: 'Termini di Servizio', footer_cookies: 'Impostazioni cookie', footer_dpo: 'Contatti',
     footer_report: 'Segnala un problema',
-    footer_vat: '© 2026 InviteBro S.r.l. · P.IVA IT12345678901 · I prezzi sono IVA inclusa (22%)',
+    footer_vat: '© 2026 InviteBro',
   },
 
   ru: {
     page_title: 'InviteBro — Промокоды и инвайты сообщества',
-    cookie_text: 'Мы используем файлы cookie для улучшения работы сайта и аналитики в соответствии с <strong>GDPR</strong> и итальянским законодательством о защите потребителей. <a href="#privacy">Политика конфиденциальности.</a>',
-    cookie_decline: 'Только необходимые', cookie_accept: 'Принять все',
     nav_codes: 'Промокоды', nav_invites: 'Инвайты', nav_merchants: 'Магазины', nav_premium: 'Премиум',
     nav_login: 'Войти', nav_signup: 'Регистрация', nav_logout: 'Выйти', nav_explore: 'Каталог',
     hero_eyebrow: 'Международное сообщество · Зарабатывайте на рефералах',
@@ -714,11 +688,11 @@ const T = {
     trust6_title: 'Итальянская юрисдикция', trust6_desc: 'Условия использования и Политика конфиденциальности составлены по итальянскому и европейскому праву. Юридический адрес в Италии.',
     cta_h2: 'Начните экономить<br/><em>сегодня, бесплатно.</em>', cta_btn: 'Создать аккаунт →',
     footer_tagline: 'Международное сообщество для заработка на рефералах. Делитесь инвайтами, собирайте бонусы. Зарегистрировано в Италии.',
-    footer_hq: 'Штаб-квартира: Милан, Италия', footer_platform: 'Платформа', footer_verified: 'Верифицированные магазины', footer_new: 'Новые коды',
+    footer_platform: 'Платформа', footer_verified: 'Верифицированные магазины', footer_new: 'Новые коды',
     footer_account: 'Аккаунт', footer_premium: 'Планы Premium', footer_mod: 'Стать модератором',
-    footer_legal_col: 'Юридическое', footer_tos: 'Условия использования', footer_cookies: 'Настройки cookie', footer_dpo: 'Контакты и DPO',
+    footer_legal_col: 'Юридическое', footer_tos: 'Условия использования', footer_cookies: 'Настройки cookie', footer_dpo: 'Контакты',
     footer_report: 'Сообщить о проблеме',
-    footer_vat: '© 2026 InviteBro S.r.l. · P.IVA IT12345678901 · Цены включают НДС (22%)',
+    footer_vat: '© 2026 InviteBro',
   }
 };
 
@@ -726,7 +700,7 @@ const T = {
 //  KEYS THAT RENDER AS innerHTML (may contain HTML tags)
 // ════════════════════════════════════════════════════════
 const HTML_KEYS = new Set([
-  'cookie_text','hero_h1','how_title','cats_title',
+  'hero_h1','how_title','cats_title',
   'premium_title','trust_title','cta_h2','footer_vat'
 ]);
 
@@ -790,16 +764,6 @@ function copyCode(btn, code) {
   });
 }
 
-// ════════════════════════════════════════════════════════
-//  COOKIE BANNER
-// ════════════════════════════════════════════════════════
-function closeBanner() {
-  const b = document.getElementById('cookie-banner');
-  if (!b) return;
-  b.style.transition = 'transform 0.4s ease-in';
-  b.style.transform = 'translateY(100%)';
-  setTimeout(() => b.remove(), 400);
-}
 
 // ════════════════════════════════════════════════════════
 //  SCROLL REVEAL
