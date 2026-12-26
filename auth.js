@@ -132,18 +132,6 @@ const Auth = (() => {
     }
   }
 
-  // ── VK OAuth (redirect flow → vk-callback.html → Edge Function) ───────────
-  function loginVK() {
-    if (!window.VK_APP_ID) {
-      console.error('VK_APP_ID not configured');
-      return 'VK app not configured';
-    }
-    const redirect = encodeURIComponent(window.location.origin + '/vk-callback.html');
-    window.location.href =
-      `https://oauth.vk.com/authorize?client_id=${window.VK_APP_ID}` +
-      `&display=page&redirect_uri=${redirect}&scope=email&response_type=code&v=5.199`;
-  }
-
   // ── Logout ─────────────────────────────────────────────────────────────────
   async function logout() {
     await SupabaseClient.auth.signOut();
@@ -190,7 +178,7 @@ const Auth = (() => {
     signupEmail, loginEmail,
     loginGoogle,
     sendPhoneOtp, verifyPhoneOtp,
-    loginTelegram, loginVK,
+    loginTelegram,
     logout, applyNavState,
     saveUser,
   };

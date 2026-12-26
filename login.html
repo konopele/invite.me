@@ -221,9 +221,6 @@
     .otp-back:hover { color: var(--rust); }
     .otp-hint { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
 
-    /* VK button colour */
-    .btn-social.vk { border-color: #0077ff22; }
-    .btn-social.vk:hover { border-color: #0077ff; }
     .btn-social.tg { border-color: #229ED922; }
     .btn-social.tg:hover { border-color: #229ED9; }
     /* Telegram native widget fills its slot */
@@ -344,7 +341,8 @@
             <span data-i18n="social_google">Continue with Google</span>
           </button>
           <!-- Telegram: shown only when bot NOT yet configured -->
-          <button class="btn-social tg" id="tg-btn-login" type="button" onclick="handleTelegramFallback()">
+          <!-- Temporarily hidden until Telegram login is built (bot + edge function) -->
+          <button class="btn-social tg" id="tg-btn-login" type="button" onclick="handleTelegramFallback()" style="display:none">
             <svg viewBox="0 0 24 24" fill="#229ED9"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.47l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.834.946z"/></svg>
             <span data-i18n="social_telegram">Continue with Telegram</span>
           </button>
@@ -352,16 +350,13 @@
           <div class="btn-social tg tg-widget-slot" id="tg-widget-slot" style="display:none; padding:0; overflow:hidden; min-height:44px;">
             <div id="tg-widget-target" style="width:100%"></div>
           </div>
-          <button class="btn-social vk" id="vk-btn-login" type="button" onclick="handleVK()">
-            <svg viewBox="0 0 24 24" fill="#0077FF"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.677-1.253.677-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4 8.408 4 7.932c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.767c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.762-.491h1.744c.525 0 .643.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg>
-            <span data-i18n="social_vk">Continue with VK</span>
-          </button>
         </div>
 
         <div class="divider"><span data-i18n="or_continue">or continue with</span></div>
 
         <!-- Method tabs -->
-        <div class="method-tabs">
+        <!-- Temporarily hidden until SMS login is configured in Supabase; email panel is the default -->
+        <div class="method-tabs" style="display:none">
           <button class="method-tab active" id="tab-email" onclick="switchMethod('email')" data-i18n="tab_email">✉️ Email</button>
           <button class="method-tab" id="tab-phone" onclick="switchMethod('phone')" data-i18n="tab_phone">📱 Phone</button>
         </div>
@@ -448,7 +443,6 @@
 <script>
 // ── Config — fill in after creating bot / app ─────────────
 const TELEGRAM_BOT = '';  // e.g. 'InviteBroBot'
-window.VK_APP_ID   = ''; // e.g. '51234567'
 
 // ── Translations ──────────────────────────────────────────
 const T = {
@@ -460,7 +454,7 @@ const T = {
     panel_sub:'Your codes, your community — always there when you return.',
     stat_codes:'Active codes', stat_merchants:'Verified merchants', stat_members:'Community members',
     login_title:'Log In', login_subtitle:'No account?', login_signup_link:'Sign up free →',
-    social_google:'Continue with Google', social_telegram:'Continue with Telegram', social_vk:'Continue with VK',
+    social_google:'Continue with Google', social_telegram:'Continue with Telegram',
     or_continue:'or continue with',
     tab_email:'✉️ Email', tab_phone:'📱 Phone',
     label_email:'Email address', label_password:'Password', label_remember:'Remember me for 30 days',
@@ -482,7 +476,7 @@ const T = {
     panel_sub:'I tuoi codici, la tua community — sempre lì quando torni.',
     stat_codes:'Codici attivi', stat_merchants:'Merchant verificati', stat_members:'Membri community',
     login_title:'Accedi', login_subtitle:'Non hai un account?', login_signup_link:'Registrati gratis →',
-    social_google:'Continua con Google', social_telegram:'Continua con Telegram', social_vk:'Continua con VK',
+    social_google:'Continua con Google', social_telegram:'Continua con Telegram',
     or_continue:'oppure continua con',
     tab_email:'✉️ Email', tab_phone:'📱 Telefono',
     label_email:'Indirizzo email', label_password:'Password', label_remember:'Ricordami per 30 giorni',
@@ -504,7 +498,7 @@ const T = {
     panel_sub:'Ваши коды, ваше сообщество — всегда здесь.',
     stat_codes:'Активных кодов', stat_merchants:'Верифицированных магазинов', stat_members:'Участников',
     login_title:'Войти', login_subtitle:'Нет аккаунта?', login_signup_link:'Зарегистрироваться →',
-    social_google:'Войти через Google', social_telegram:'Войти через Telegram', social_vk:'Войти через ВКонтакте',
+    social_google:'Войти через Google', social_telegram:'Войти через Telegram',
     or_continue:'или через',
     tab_email:'✉️ Email', tab_phone:'📱 Телефон',
     label_email:'Электронная почта', label_password:'Пароль', label_remember:'Запомнить на 30 дней',
@@ -637,12 +631,6 @@ window.onTelegramAuth = async function(user) {
   }
   // on success: Auth.loginTelegram redirects to action_link
 };
-
-// ── VK ────────────────────────────────────────────────────
-function handleVK() {
-  if (!window.VK_APP_ID) { alert('VK app not configured yet.'); return; }
-  Auth.loginVK();
-}
 
 // ── Phone OTP ─────────────────────────────────────────────
 let _phone = '';
