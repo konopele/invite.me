@@ -47,9 +47,8 @@ const Auth = (() => {
     if (!_user) return null;
     const m = _user.user_metadata || {};
     return {
-      name:    m.full_name || m.name || _user.phone || _user.email?.split('@')[0] || '',
+      name:    m.full_name || m.name || _user.email?.split('@')[0] || '',
       email:   _user.email  || '',
-      phone:   _user.phone  || '',
       picture: m.avatar_url || m.picture || '',
       source:  m.source     || '',
     };
@@ -58,13 +57,13 @@ const Auth = (() => {
   function isLoggedIn() { return !!_user; }
 
   // ── Email / password ───────────────────────────────────────────────────────
-  async function signupEmail(firstName, lastName, email, password, source) {
+  async function signupEmail(name, email, password, source) {
     const { data, error } = await SupabaseClient.auth.signUp({
       email,
       password,
       options: {
         data: {
-          full_name: `${firstName} ${lastName}`.trim(),
+          full_name: name.trim(),
           source: source || window.location.hostname,
         },
         emailRedirectTo: window.location.origin + '/explore.html',
@@ -92,50 +91,42 @@ const Auth = (() => {
         queryParams: { prompt: 'select_account' },
       },
     });
-    return error?.message ?? null;
+    return error ? _message(error) : null;
   }
 
-  // ── Phone OTP ──────────────────────────────────────────────────────────────
-  async function sendPhoneOtp(phone) {
-    const { error } = await SupabaseClient.auth.signInWithOtp({ phone });
-    return error?.message ?? null;
+  // ── Account data (GDPR Art. 15/20 export, Art. 17 deletion) ─────────────────
+  // Everything the site stores about a user lives in the Supabase auth record.
+  async function exportMyData() {
+    const { data, error } = await SupabaseClient.auth.getUser();
+    if (error) return { error: _message(error) };
+    const u = data.user;
+    return {
+      data: {
+        exported_at: new Date().toISOString(),
+        account: {
+          id: u.id,
+          email: u.email,
+          created_at: u.created_at,
+          email_confirmed_at: u.email_confirmed_at,
+          last_sign_in_at: u.last_sign_in_at,
+          sign_in_providers: u.app_metadata?.providers || [],
+          profile: u.user_metadata || {},
+        },
+      },
+    };
   }
 
-  async function verifyPhoneOtp(phone, token) {
-    const { error } = await SupabaseClient.auth.verifyOtp({
-      phone, token, type: 'sms',
-    });
-    return error?.message ?? null;
-  }
-
-  // ── Telegram (Edge Function verifies hash → returns magic link) ────────────
-  async function loginTelegram(tgUser) {
-    try {
-      const res = await fetch(
-        `${SUPABASE_URL}/functions/v1/verify-telegram`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${SUPABASE_ANON}`,
-          },
-          body: JSON.stringify({ ...tgUser, source: window.location.hostname }),
-        }
-      );
-      const json = await res.json();
-      if (json.error) return json.error;
-      // Edge Function returns a Supabase magic link — redirect into it
-      window.location.href = json.action_link;
-      return null;
-    } catch (e) {
-      return e.message;
-    }
+  // Calls the delete-account Edge Function, which needs the service role and so runs server-side.
+  async function deleteAccount() {
+    const { error } = await SupabaseClient.functions.invoke("delete-account", { method: "POST" });
+    if (error) return _message(error);
+    await SupabaseClient.auth.signOut();
+    return null;
   }
 
   // ── Logout ─────────────────────────────────────────────────────────────────
   async function logout() {
     await SupabaseClient.auth.signOut();
-    if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
     window.location.href = 'index.html';
   }
 
@@ -151,6 +142,11 @@ const Auth = (() => {
       inn.style.display = 'flex';
       const nameEl = document.getElementById('nav-user-name');
       if (nameEl) nameEl.textContent = user.name.split(' ')[0];
+      // Avatar and name open the account page.
+      for (const id of ['nav-user-name', 'nav-user-avatar']) {
+        const el = document.getElementById(id);
+        if (el) { el.style.cursor = 'pointer'; el.title = 'Account'; el.onclick = () => { window.location.href = 'account.html'; }; }
+      }
       const avatarEl = document.getElementById('nav-user-avatar');
       if (avatarEl) {
         if (user.picture) {
@@ -177,8 +173,7 @@ const Auth = (() => {
     getUser, isLoggedIn,
     signupEmail, loginEmail,
     loginGoogle,
-    sendPhoneOtp, verifyPhoneOtp,
-    loginTelegram,
+    exportMyData, deleteAccount,
     logout, applyNavState,
     saveUser,
   };

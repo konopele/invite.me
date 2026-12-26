@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account — InviteBro</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="fonts.css"/>
+  <script src="vendor/supabase-js-2.120.0.js"></script>
+  <script src="supabase.js"></script>
+  <script src="site-config.js"></script>
+  <script src="auth.js"></script>
+  <link rel="stylesheet" href="modern.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); min-height: 100vh; display: flex; flex-direction: column; }
+    .acc-nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--border); }
+    .acc-logo { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+    .acc-logo span { color: var(--accent-2); }
+    .acc-back { color: var(--text-2); font-size: 14px; text-decoration: none; }
+    .acc-back:hover { color: var(--text); }
+    main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 48px 16px; }
+    h1 { font-family: var(--font-display); font-size: 32px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 16px; }
+    .card h2 { font-family: var(--font-display); font-size: 18px; margin-bottom: 8px; }
+    .card p { color: var(--text-2); font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+    .card p:last-child { margin-bottom: 0; }
+    .who { display: flex; gap: 14px; align-items: center; }
+    .who-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--violet)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; background-size: cover; flex-shrink: 0; }
+    .who-name { font-weight: 600; }
+    .who-email { color: var(--text-3); font-size: 14px; overflow-wrap: anywhere; }
+    .acc-btn { font-family: var(--font-body); font-size: 14px; font-weight: 600; border-radius: var(--radius); padding: 10px 18px; cursor: pointer; border: 1px solid var(--border-2); background: var(--surface-2); color: var(--text); }
+    .acc-btn:hover { border-color: var(--accent-2); }
+    .acc-btn:disabled { opacity: .6; cursor: default; }
+    .acc-btn.danger { border-color: rgba(239,68,68,.4); color: #fca5a5; background: rgba(239,68,68,.08); }
+    .acc-btn.danger:hover { border-color: #ef4444; }
+    .confirm-row { display: none; margin-top: 12px; }
+    .confirm-row.show { display: block; }
+    .confirm-row label { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
+    .confirm-row input { width: 100%; padding: 10px 12px; border-radius: var(--radius); border: 1px solid var(--border-2); background: var(--bg-2); color: var(--text); font: inherit; margin-bottom: 10px; }
+    .msg { font-size: 13px; margin-top: 10px; color: #fca5a5; }
+    .msg.ok { color: var(--green); }
+    .card a { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+  <nav class="acc-nav">
+    <a href="index.html" class="acc-logo">Invite<span>Bro</span></a>
+    <a href="explore.html" class="acc-back" data-i18n="back">← Back to codes</a>
+  </nav>
+
+  <main>
+    <h1 data-i18n="title">Your account</h1>
+
+    <div id="signed-out" class="card" style="display:none">
+      <p data-i18n="signed_out">You are not logged in.</p>
+      <p><a href="login.html" data-i18n="login_link">Log in →</a></p>
+    </div>
+
+    <div id="signed-in" style="display:none">
+      <div class="card">
+        <div class="who">
+          <div class="who-avatar" id="who-avatar"></div>
+          <div>
+            <div class="who-name" id="who-name"></div>
+            <div class="who-email" id="who-email"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="export_title">Download my data</h2>
+        <p data-i18n="export_text">Get a copy of everything InviteBro stores about your account, as a JSON file.</p>
+        <button class="acc-btn" id="export-btn" type="button" data-i18n="export_btn">Download my data</button>
+        <div class="msg" id="export-msg"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="delete_title">Delete my account</h2>
+        <!-- Self-service deletion: shown only when SITE_CONFIG.accountDeletionEnabled is true (after the delete-account Edge Function is deployed). -->
+        <div id="delete-self" style="display:none">
+          <p data-i18n="delete_text">This permanently deletes your account and logs you out. It cannot be undone.</p>
+          <button class="acc-btn danger" id="delete-btn" type="button" data-i18n="delete_btn">Delete my account</button>
+          <div class="confirm-row" id="confirm-row">
+            <label for="confirm-input" id="confirm-label"></label>
+            <input type="email" id="confirm-input" autocomplete="off" />
+            <button class="acc-btn danger" id="confirm-btn" type="button" data-i18n="confirm_btn">Permanently delete</button>
+          </div>
+          <div class="msg" id="delete-msg"></div>
+        </div>
+        <div id="delete-email" style="display:none">
+          <p id="delete-email-text"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="acc-btn" id="logout-btn" type="button" data-i18n="logout">Log out</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mini-footer">
+    <div class="mini-footer-links">
+      <a href="tos.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="privacy.html#contact">Contact</a>
+    </div>
+    <div class="mini-footer-copy">© 2026 InviteBro</div>
+  </footer>
+
+<script>
+const T = {
+  en: {
+    back: '← Back to codes', title: 'Your account', signed_out: 'You are not logged in.', login_link: 'Log in →',
+    export_title: 'Download my data', export_text: 'Get a copy of everything InviteBro stores about your account, as a JSON file.',
+    export_btn: 'Download my data', export_done: 'Downloaded.',
+    delete_title: 'Delete my account', delete_text: 'This permanently deletes your account and logs you out. It cannot be undone.',
+    delete_btn: 'Delete my account', confirm_label: 'Type your email address to confirm:', confirm_btn: 'Permanently delete',
+    confirm_mismatch: 'The email address does not match.',
+    delete_by_email: 'To delete your account, email us from the address you signed up with: ',
+    delete_by_contact: 'To delete your account, contact us using the details in the <a href="privacy.html#contact">Privacy Policy</a>.',
+    logout: 'Log out',
+  },
+  it: {
+    back: '← Torna ai codici', title: 'Il tuo account', signed_out: 'Non hai effettuato l\'accesso.', login_link: 'Accedi →',
+    export_title: 'Scarica i miei dati', export_text: 'Ricevi una copia di tutti i dati che InviteBro conserva sul tuo account, in un file JSON.',
+    export_btn: 'Scarica i miei dati', export_done: 'Scaricato.',
+    delete_title: 'Elimina il mio account', delete_text: 'Elimina definitivamente il tuo account ed esegue il logout. L\'operazione non può essere annullata.',
+    delete_btn: 'Elimina il mio account', confirm_label: 'Scrivi il tuo indirizzo email per confermare:', confirm_btn: 'Elimina definitivamente',
+    confirm_mismatch: 'L\'indirizzo email non corrisponde.',
+    delete_by_email: 'Per eliminare il tuo account, scrivici dall\'indirizzo con cui ti sei registrato: ',
+    delete_by_contact: 'Per eliminare il tuo account, contattaci tramite i recapiti indicati nella <a href="privacy.html#contact">Privacy Policy</a>.',
+    logout: 'Esci',
+  },
+  ru: {
+    back: '← К кодам', title: 'Ваш аккаунт', signed_out: 'Вы не вошли в аккаунт.', login_link: 'Войти →',
+    export_title: 'Скачать мои данные', export_text: 'Получите копию всех данных, которые InviteBro хранит о вашем аккаунте, в виде файла JSON.',
+    export_btn: 'Скачать мои данные', export_done: 'Скачано.',
+    delete_title: 'Удалить аккаунт', delete_text: 'Аккаунт будет удалён безвозвратно, и вы выйдете из системы. Это действие нельзя отменить.',
+    delete_btn: 'Удалить аккаунт', confirm_label: 'Введите ваш email для подтверждения:', confirm_btn: 'Удалить навсегда',
+    confirm_mismatch: 'Email не совпадает.',
+    delete_by_email: 'Чтобы удалить аккаунт, напишите нам с адреса, указанного при регистрации: ',
+    delete_by_contact: 'Чтобы удалить аккаунт, свяжитесь с нами по контактам, указанным в <a href="privacy.html#contact">Политике конфиденциальности</a>.',
+    logout: 'Выйти',
+  },
+};
+
+function detectLang() {
+  try {
+    const saved = localStorage.getItem('cf_lang');
+    if (saved && T[saved]) return saved;
+  } catch {}
+  const nav = (navigator.language || 'en').toLowerCase();
+  if (nav.startsWith('it')) return 'it';
+  if (nav.startsWith('ru')) return 'ru';
+  return 'en';
+}
+const lang = detectLang();
+const t = T[lang];
+document.documentElement.lang = lang;
+document.querySelectorAll('[data-i18n]').forEach(el => { if (t[el.dataset.i18n] != null) el.textContent = t[el.dataset.i18n]; });
+
+const cfg = window.SITE_CONFIG || {};
+
+function render() {
+  const user = Auth.getUser();
+  document.getElementById('signed-out').style.display = user ? 'none' : '';
+  document.getElementById('signed-in').style.display = user ? '' : 'none';
+  if (!user) return;
+
+  const av = document.getElementById('who-avatar');
+  if (user.picture) { av.style.backgroundImage = `url('${user.picture}')`; av.textContent = ''; }
+  else av.textContent = (user.name.charAt(0) || '?').toUpperCase();
+  document.getElementById('who-name').textContent = user.name;
+  document.getElementById('who-email').textContent = user.email;
+
+  document.getElementById('delete-self').style.display = cfg.accountDeletionEnabled ? '' : 'none';
+  document.getElementById('delete-email').style.display = cfg.accountDeletionEnabled ? 'none' : '';
+  const text = document.getElementById('delete-email-text');
+  if (cfg.privacyEmail) {
+    text.textContent = t.delete_by_email;
+    const a = document.createElement('a');
+    a.href = 'mailto:' + cfg.privacyEmail + '?subject=' + encodeURIComponent('Account deletion request');
+    a.textContent = cfg.privacyEmail;
+    text.appendChild(a);
+  } else {
+    text.innerHTML = t.delete_by_contact;
+  }
+}
+
+document.getElementById('export-btn').addEventListener('click', async () => {
+  const btn = document.getElementById('export-btn');
+  const msg = document.getElementById('export-msg');
+  btn.disabled = true;
+  const result = await Auth.exportMyData();
+  btn.disabled = false;
+  if (result.error) { msg.className = 'msg'; msg.textContent = result.error; return; }
+  const blob = new Blob([JSON.stringify(result.data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'invitebro-my-data.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  msg.className = 'msg ok'; msg.textContent = t.export_done;
+});
+
+document.getElementById('delete-btn').addEventListener('click', () => {
+  document.getElementById('confirm-label').textContent = t.confirm_label;
+  document.getElementById('confirm-row').classList.add('show');
+  document.getElementById('confirm-input').focus();
+});
+
+document.getElementById('confirm-btn').addEventListener('click', async () => {
+  const msg = document.getElementById('delete-msg');
+  const typed = document.getElementById('confirm-input').value.trim().toLowerCase();
+  if (typed !== (Auth.getUser()?.email || '').toLowerCase()) { msg.textContent = t.confirm_mismatch; return; }
+  const btn = document.getElementById('confirm-btn');
+  btn.disabled = true;
+  const err = await Auth.deleteAccount();
+  if (err) { msg.textContent = err; btn.disabled = false; return; }
+  window.location.href = 'index.html';
+});
+
+document.getElementById('logout-btn').addEventListener('click', () => Auth.logout());
+
+render();
+SupabaseClient.auth.onAuthStateChange(() => render());
+</script>
+</body>
+</html>

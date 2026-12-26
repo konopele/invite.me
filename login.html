@@ -7,11 +7,8 @@
   <meta name="description" content="Accedi a InviteBro per condividere codici e guadagnare con i programmi referral." />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://invitebro.it/login.html" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500" rel="stylesheet" />
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <link rel="stylesheet" href="fonts.css"/>
+  <script src="vendor/supabase-js-2.120.0.js"></script>
   <script src="supabase.js"></script>
   <script src="lang-switcher.js"></script>
   <script src="auth.js"></script>
@@ -204,27 +201,6 @@
     .form-error { display: none; font-size: 13px; color: var(--rust); background: rgba(201,74,43,0.08); border: 1px solid rgba(201,74,43,0.2); border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; }
     .form-error.show { display: block; }
 
-    /* Method tabs */
-    .method-tabs { display: flex; gap: 6px; margin-bottom: 20px; }
-    .method-tab { flex: 1; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px; background: transparent; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .18s; }
-    .method-tab:hover { border-color: var(--ink); color: var(--ink); }
-    .method-tab.active { border-color: var(--rust); background: rgba(201,74,43,.07); color: var(--rust); }
-    .method-panel { display: none; }
-    .method-panel.active { display: block; }
-
-    /* Phone OTP */
-    .phone-wrap { display: flex; gap: 8px; }
-    .phone-prefix { display: flex; align-items: center; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--cream); font-size: 14px; font-weight: 600; white-space: nowrap; }
-    .phone-wrap input { flex: 1; }
-    .otp-input { letter-spacing: .3em; font-size: 22px; font-family: var(--font-mono); text-align: center; }
-    .otp-back { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; padding: 6px 0; text-decoration: underline; }
-    .otp-back:hover { color: var(--rust); }
-    .otp-hint { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
-
-    .btn-social.tg { border-color: #229ED922; }
-    .btn-social.tg:hover { border-color: #229ED9; }
-    /* Telegram native widget fills its slot */
-    .tg-widget-slot iframe { width: 100% !important; border-radius: 6px; }
 
     /* Nav logged-in state */
     #nav-auth-logged-out { display: flex; gap: 10px; align-items: center; }
@@ -340,29 +316,13 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
             <span data-i18n="social_google">Continue with Google</span>
           </button>
-          <!-- Telegram: shown only when bot NOT yet configured -->
-          <!-- Temporarily hidden until Telegram login is built (bot + edge function) -->
-          <button class="btn-social tg" id="tg-btn-login" type="button" onclick="handleTelegramFallback()" style="display:none">
-            <svg viewBox="0 0 24 24" fill="#229ED9"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.47l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.834.946z"/></svg>
-            <span data-i18n="social_telegram">Continue with Telegram</span>
-          </button>
-          <!-- Telegram: real widget slot (shown when TELEGRAM_BOT is set) -->
-          <div class="btn-social tg tg-widget-slot" id="tg-widget-slot" style="display:none; padding:0; overflow:hidden; min-height:44px;">
-            <div id="tg-widget-target" style="width:100%"></div>
-          </div>
         </div>
+        <p class="google-notice" data-i18n="google_notice">By continuing with Google, you confirm you are at least 16 and accept the <a href="tos.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
 
         <div class="divider"><span data-i18n="or_continue">or continue with</span></div>
 
-        <!-- Method tabs -->
-        <!-- Temporarily hidden until SMS login is configured in Supabase; email panel is the default -->
-        <div class="method-tabs" style="display:none">
-          <button class="method-tab active" id="tab-email" onclick="switchMethod('email')" data-i18n="tab_email">✉️ Email</button>
-          <button class="method-tab" id="tab-phone" onclick="switchMethod('phone')" data-i18n="tab_phone">📱 Phone</button>
-        </div>
-
         <!-- ── Email panel ── -->
-        <div class="method-panel active" id="panel-email">
+        <div id="panel-email">
           <form id="login-form" novalidate onsubmit="handleLogin(event)">
             <div class="field" id="field-email">
               <label for="email" data-i18n="label_email">Email address</label>
@@ -389,61 +349,20 @@
           </form>
         </div>
 
-        <!-- ── Phone panel ── -->
-        <div class="method-panel" id="panel-phone">
-          <!-- Step 1: enter phone -->
-          <div id="phone-step-1">
-            <div class="field">
-              <label for="phone-input" data-i18n="label_phone">Phone number</label>
-              <div class="phone-wrap">
-                <span class="phone-prefix">+</span>
-                <input type="tel" id="phone-input" placeholder="7 999 123 45 67" autocomplete="tel" />
-              </div>
-            </div>
-            <div class="form-error" id="phone-error"></div>
-            <button class="btn-submit" onclick="sendOtp()" data-i18n="btn_send_code">Send code →</button>
-          </div>
-          <!-- Step 2: enter OTP -->
-          <div id="phone-step-2" style="display:none">
-            <p class="otp-hint" id="otp-hint">Code sent to +<span id="phone-display"></span></p>
-            <div class="field">
-              <label for="otp-input" data-i18n="label_otp">6-digit code</label>
-              <input type="text" id="otp-input" maxlength="6" placeholder="123456" class="otp-input" inputmode="numeric" autocomplete="one-time-code" />
-            </div>
-            <div class="form-error" id="otp-error"></div>
-            <button class="btn-submit" onclick="verifyOtp()" data-i18n="btn_verify">Verify →</button>
-            <button class="otp-back" onclick="showPhoneStep(1)" data-i18n="btn_change_number">← Change number</button>
-          </div>
-        </div>
-
-        <p class="form-footer">
-          <span data-i18n="no_account">Don't have an account?</span>
-          <a href="signup.html" data-i18n="footer_signup_link"> Sign up free</a>
-        </p>
-
-        <div class="gdpr-note">
-          🔒 <span data-i18n="gdpr_note">Your data is processed in compliance with GDPR (EU 2016/679). Read our <a href="privacy.html">Privacy Policy</a> and <a href="tos.html">Terms of Service</a>. InviteBro S.r.l. · Milan, Italy.</span>
-        </div>
-        </div><!-- /login-form-wrap -->
-      </div>
-    </div>
-  </div>
 
   <!-- FOOTER -->
   <footer>
     <div class="footer-logo">Invite<span>Bro</span></div>
     <div class="footer-links">
       <a href="tos.html" data-i18n="footer_tos">Terms of Service</a>
-      <a href="cookies.html" data-i18n="footer_cookies">Cookie settings</a>
-      <a href="#" data-i18n="footer_dpo">Contact & DPO</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html" data-i18n="footer_cookies">Cookie Policy</a>
+      <a href="privacy.html#contact" data-i18n="footer_dpo">Contact</a>
     </div>
-    <div class="footer-vat" data-i18n="footer_vat">© 2026 InviteBro S.r.l. · P.IVA IT12345678901</div>
+    <div class="footer-vat" data-i18n="footer_vat">© 2026 InviteBro</div>
   </footer>
 
 <script>
-// ── Config — fill in after creating bot / app ─────────────
-const TELEGRAM_BOT = '';  // e.g. 'InviteBroBot'
-
 // ── Translations ──────────────────────────────────────────
 const T = {
   en: {
@@ -454,19 +373,15 @@ const T = {
     panel_sub:'Your codes, your community — always there when you return.',
     stat_codes:'Active codes', stat_merchants:'Verified merchants', stat_members:'Community members',
     login_title:'Log In', login_subtitle:'No account?', login_signup_link:'Sign up free →',
-    social_google:'Continue with Google', social_telegram:'Continue with Telegram',
+    social_google:'Continue with Google', google_notice:'By continuing with Google, you confirm you are at least 16 and accept the <a href="tos.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.',
     or_continue:'or continue with',
-    tab_email:'✉️ Email', tab_phone:'📱 Phone',
     label_email:'Email address', label_password:'Password', label_remember:'Remember me for 30 days',
     forgot_link:'Forgot password?', btn_login:'Log In →',
-    label_phone:'Phone number', btn_send_code:'Send code →',
-    label_otp:'6-digit code', btn_verify:'Verify →', btn_change_number:'← Change number',
     err_email:'Please enter a valid email address.', err_password:'Password must be at least 6 characters.',
-    err_phone:'Please enter a valid phone number (digits only).', err_otp:'Invalid code — please try again.',
     no_account:"Don't have an account?", footer_signup_link:' Sign up free',
     gdpr_note:'Your data is processed in compliance with GDPR (EU 2016/679). Read our <a href="privacy.html">Privacy Policy</a> and <a href="tos.html">Terms of Service</a>.',
-    footer_tos:'Terms of Service', footer_cookies:'Cookie settings', footer_dpo:'Contact & DPO',
-    footer_vat:'© 2026 InviteBro S.r.l. · P.IVA IT12345678901',
+    footer_tos:'Terms of Service', footer_cookies:'Cookie Policy', footer_dpo:'Contact',
+    footer_vat:'© 2026 InviteBro',
   },
   it: {
     nav_signup:'Registrati gratis', nav_logout:'Esci',
@@ -476,19 +391,15 @@ const T = {
     panel_sub:'I tuoi codici, la tua community — sempre lì quando torni.',
     stat_codes:'Codici attivi', stat_merchants:'Merchant verificati', stat_members:'Membri community',
     login_title:'Accedi', login_subtitle:'Non hai un account?', login_signup_link:'Registrati gratis →',
-    social_google:'Continua con Google', social_telegram:'Continua con Telegram',
+    social_google:'Continua con Google', google_notice:'Continuando con Google confermi di avere almeno 16 anni e di accettare i <a href="tos.html">Termini di Servizio</a> e la <a href="privacy.html">Privacy Policy</a>.',
     or_continue:'oppure continua con',
-    tab_email:'✉️ Email', tab_phone:'📱 Telefono',
     label_email:'Indirizzo email', label_password:'Password', label_remember:'Ricordami per 30 giorni',
     forgot_link:'Password dimenticata?', btn_login:'Accedi →',
-    label_phone:'Numero di telefono', btn_send_code:'Invia codice →',
-    label_otp:'Codice a 6 cifre', btn_verify:'Verifica →', btn_change_number:'← Cambia numero',
     err_email:'Inserisci un indirizzo email valido.', err_password:'La password deve avere almeno 6 caratteri.',
-    err_phone:'Inserisci un numero valido (solo cifre).', err_otp:'Codice non valido — riprova.',
     no_account:'Non hai un account?', footer_signup_link:' Registrati gratis',
     gdpr_note:'I tuoi dati sono trattati nel rispetto del GDPR (UE 2016/679). Leggi la nostra <a href="privacy.html">Privacy Policy</a> e i <a href="tos.html">Termini di Servizio</a>.',
-    footer_tos:'Termini di Servizio', footer_cookies:'Impostazioni cookie', footer_dpo:'Contatti & DPO',
-    footer_vat:'© 2026 InviteBro S.r.l. · P.IVA IT12345678901 · IVA inclusa (22%)',
+    footer_tos:'Termini di Servizio', footer_cookies:'Cookie Policy', footer_dpo:'Contatti',
+    footer_vat:'© 2026 InviteBro',
   },
   ru: {
     nav_signup:'Регистрация', nav_logout:'Выйти',
@@ -498,22 +409,18 @@ const T = {
     panel_sub:'Ваши коды, ваше сообщество — всегда здесь.',
     stat_codes:'Активных кодов', stat_merchants:'Верифицированных магазинов', stat_members:'Участников',
     login_title:'Войти', login_subtitle:'Нет аккаунта?', login_signup_link:'Зарегистрироваться →',
-    social_google:'Войти через Google', social_telegram:'Войти через Telegram',
+    social_google:'Войти через Google', google_notice:'Продолжая через Google, вы подтверждаете, что вам исполнилось 16 лет, и принимаете <a href="tos.html">Условия использования</a> и <a href="privacy.html">Политику конфиденциальности</a>.',
     or_continue:'или через',
-    tab_email:'✉️ Email', tab_phone:'📱 Телефон',
     label_email:'Электронная почта', label_password:'Пароль', label_remember:'Запомнить на 30 дней',
     forgot_link:'Забыли пароль?', btn_login:'Войти →',
-    label_phone:'Номер телефона', btn_send_code:'Отправить код →',
-    label_otp:'6-значный код', btn_verify:'Подтвердить →', btn_change_number:'← Изменить номер',
     err_email:'Введите корректный email.', err_password:'Пароль минимум 6 символов.',
-    err_phone:'Введите корректный номер (только цифры).', err_otp:'Неверный код — попробуйте снова.',
     no_account:'Нет аккаунта?', footer_signup_link:' Зарегистрироваться',
     gdpr_note:'Ваши данные обрабатываются в соответствии с GDPR (ЕС 2016/679). Прочитайте нашу <a href="privacy.html">Политику конфиденциальности</a> и <a href="tos.html">Условия использования</a>.',
-    footer_tos:'Условия использования', footer_cookies:'Настройки cookie', footer_dpo:'Контакты & DPO',
-    footer_vat:'© 2026 InviteBro S.r.l. · P.IVA IT12345678901',
+    footer_tos:'Условия использования', footer_cookies:'Политика cookie', footer_dpo:'Контакты',
+    footer_vat:'© 2026 InviteBro',
   }
 };
-const HTML_KEYS = new Set(['panel_heading','login_subtitle','gdpr_note','footer_vat']);
+const HTML_KEYS = new Set(['google_notice','panel_heading','login_subtitle','gdpr_note','footer_vat']);
 
 function detectLang() {
   const s = localStorage.getItem('cf_lang');
@@ -530,12 +437,6 @@ function applyLang() {
     if(HTML_KEYS.has(k)) el.innerHTML=d[k]; else el.textContent=d[k];
   });
   LangSwitcher.update(lang);
-}
-
-// ── Method tabs ───────────────────────────────────────────
-function switchMethod(method) {
-  document.querySelectorAll('.method-tab').forEach(t => t.classList.toggle('active', t.id === 'tab-'+method));
-  document.querySelectorAll('.method-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-'+method));
 }
 
 // ── Toggle password visibility ────────────────────────────
@@ -596,91 +497,10 @@ async function handleGoogle() {
   // on success: Supabase redirects to explore.html automatically
 }
 
-// ── Telegram ──────────────────────────────────────────────
-// Shown only when TELEGRAM_BOT is empty (fallback placeholder)
-function handleTelegramFallback() {
-  alert('Telegram login coming soon.');
-}
-
-function _initTelegramWidget() {
-  if (!TELEGRAM_BOT) return;
-  // Swap: hide fake button, show real widget slot
-  document.getElementById('tg-btn-login').style.display = 'none';
-  document.getElementById('tg-widget-slot').style.display = 'flex';
-  const target = document.getElementById('tg-widget-target');
-  if (target.querySelector('script')) return;
-  const s = document.createElement('script');
-  s.src = 'https://telegram.org/js/telegram-widget.js?22';
-  s.setAttribute('data-telegram-login', TELEGRAM_BOT);
-  s.setAttribute('data-size', 'large');
-  s.setAttribute('data-radius', '8');
-  s.setAttribute('data-userpic', 'false');
-  s.setAttribute('data-onauth', 'onTelegramAuth(user)');
-  s.setAttribute('data-request-access', 'write');
-  s.async = true;
-  target.appendChild(s);
-}
-
-window.onTelegramAuth = async function(user) {
-  const btn = document.getElementById('tg-btn-login');
-  btn.classList.add('loading');
-  const err = await Auth.loginTelegram(user);
-  if (err) {
-    btn.classList.remove('loading');
-    alert('Telegram login failed: ' + err);
-  }
-  // on success: Auth.loginTelegram redirects to action_link
-};
-
-// ── Phone OTP ─────────────────────────────────────────────
-let _phone = '';
-
-function showPhoneStep(n) {
-  document.getElementById('phone-step-1').style.display = n===1 ? '' : 'none';
-  document.getElementById('phone-step-2').style.display = n===2 ? '' : 'none';
-}
-
-async function sendOtp() {
-  const raw = document.getElementById('phone-input').value.replace(/\s/g,'');
-  const errEl = document.getElementById('phone-error');
-  if (!/^\d{7,15}$/.test(raw)) {
-    errEl.textContent = T[lang].err_phone; errEl.classList.add('show'); return;
-  }
-  errEl.classList.remove('show');
-  _phone = '+' + raw;
-  const btn = document.querySelector('#phone-step-1 .btn-submit');
-  btn.textContent = '…'; btn.disabled = true;
-  const err = await Auth.sendPhoneOtp(_phone);
-  btn.textContent = T[lang].btn_send_code; btn.disabled = false;
-  if (err) { errEl.textContent = err; errEl.classList.add('show'); return; }
-  document.getElementById('phone-display').textContent = _phone.slice(1);
-  showPhoneStep(2);
-}
-
-async function verifyOtp() {
-  const token  = document.getElementById('otp-input').value.trim();
-  const errEl  = document.getElementById('otp-error');
-  if (!/^\d{6}$/.test(token)) {
-    errEl.textContent = T[lang].err_otp; errEl.classList.add('show'); return;
-  }
-  errEl.classList.remove('show');
-  const btn = document.querySelector('#phone-step-2 .btn-submit');
-  btn.textContent = '…'; btn.disabled = true;
-  const err = await Auth.verifyPhoneOtp(_phone, token);
-  if (err) {
-    errEl.textContent = err; errEl.classList.add('show');
-    btn.textContent = T[lang].btn_verify; btn.disabled = false;
-    return;
-  }
-  btn.textContent = '✓'; btn.style.background = '#4a7c59';
-  setTimeout(() => window.location.href = 'explore.html', 700);
-}
-
 // ── Boot ──────────────────────────────────────────────────
 LangSwitcher.init('lang-sw', lang, setLang);
 applyLang();
 Auth.applyNavState();
-_initTelegramWidget();
 
 (function checkAlreadyLoggedIn() {
   const user = Auth.getUser();
@@ -692,7 +512,7 @@ _initTelegramWidget();
   if (user.picture) { av.style.backgroundImage=`url('${user.picture}')`; av.style.backgroundSize='cover'; av.textContent=''; }
   else av.textContent = user.name.charAt(0).toUpperCase();
   document.getElementById('already-in-name').textContent  = user.name;
-  document.getElementById('already-in-email').textContent = user.email || user.phone;
+  document.getElementById('already-in-email').textContent = user.email;
   document.getElementById('already-logout-btn').addEventListener('click', () => Auth.logout());
 })();
 </script>
