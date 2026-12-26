@@ -4,9 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Cookie Policy — InviteBro</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500" rel="stylesheet"/>
+  <link rel="stylesheet" href="fonts.css"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
@@ -100,7 +98,7 @@
 <div class="page-hero">
   <div class="hero-label">Legal</div>
   <h1 class="hero-title">Cookie Policy</h1>
-  <div class="hero-meta">Effective date: 1 January 2026 &nbsp;·&nbsp; Version 2.1 &nbsp;·&nbsp; InviteBro S.r.l. · Milan, Italy</div>
+  <div class="hero-meta">Effective date: 26 December 2026 &nbsp;·&nbsp; Version 3.0 &nbsp;·&nbsp; Operated by {{CONTROLLER_NAME}}</div>
 </div>
 
 <div class="content-wrap">
@@ -108,282 +106,92 @@
   <div class="toc">
     <div class="toc-title">Contents</div>
     <ol>
-      <li><a href="#s1">What are cookies?</a></li>
-      <li><a href="#s2">Why we use cookies</a></li>
-      <li><a href="#s3">Categories of cookies</a></li>
-      <li><a href="#s4">Cookies we set</a></li>
-      <li><a href="#s5">Third-party cookies</a></li>
-      <li><a href="#s6">Local storage and similar technologies</a></li>
-      <li><a href="#s7">Managing your preferences</a></li>
-      <li><a href="#s8">Do Not Track</a></li>
-      <li><a href="#s9">Changes to this policy</a></li>
-      <li><a href="#s10">Contact</a></li>
+      <li><a href="#s1">Summary</a></li>
+      <li><a href="#s2">What we store in your browser</a></li>
+      <li><a href="#s3">Third parties</a></li>
+      <li><a href="#s4">Why there is no consent banner</a></li>
+      <li><a href="#s5">How to remove stored data</a></li>
+      <li><a href="#s6">Changes to this policy</a></li>
+      <li><a href="#s7">Contact</a></li>
     </ol>
-  </div>
-
-  <div class="highlight-box">
-    This Cookie Policy explains how InviteBro S.r.l. ("we", "us") uses cookies and similar tracking technologies when you visit our Platform. It should be read alongside our <a href="privacy.html">Privacy Policy</a>. By continuing to use the Platform after seeing our cookie banner, you consent to the use of non-essential cookies as described below.
   </div>
 
   <div class="section" id="s1">
     <div class="section-num">Section 1</div>
-    <h2>What are cookies?</h2>
-    <p>Cookies are small text files placed on your device (computer, tablet, or smartphone) by a website when you visit it. They are widely used to make websites work, to work more efficiently, and to provide information to site owners.</p>
-    <p>Cookies are not programs and cannot carry viruses or malware. They can only be read by the domain that set them (first-party cookies) or, in the case of third-party cookies, by the domain that placed them regardless of which site you are on.</p>
-    <p>Similar technologies include:</p>
-    <ul>
-      <li><strong>Web beacons / pixel tags:</strong> Tiny invisible images embedded in pages or emails that register when content is loaded, confirming your IP address, browser, and time of access.</li>
-      <li><strong>Local storage (localStorage / sessionStorage):</strong> Browser-side key-value stores that persist data without an expiry (localStorage) or only for the browser session (sessionStorage).</li>
-      <li><strong>Fingerprinting:</strong> We do <em>not</em> use device fingerprinting for tracking purposes.</li>
-    </ul>
+    <h2>Summary</h2>
+    <p>InviteBro (invitebro.it) does not set cookies and does not use analytics, advertising or tracking. It stores only two kinds of information in your browser's local storage, both needed for features you use: your login session and your language choice.</p>
+    <p>This policy is part of our <a href="privacy.html">Privacy Policy</a>, which explains who we are and what rights you have.</p>
   </div>
 
   <div class="divider"></div>
 
   <div class="section" id="s2">
     <div class="section-num">Section 2</div>
-    <h2>Why we use cookies</h2>
-    <p>We use cookies and similar technologies to:</p>
-    <ul>
-      <li>Keep you signed in and remember your session across page loads.</li>
-      <li>Remember your language and display preferences.</li>
-      <li>Protect the Platform against CSRF and other security threats.</li>
-      <li>Understand how visitors use our Platform so we can improve it.</li>
-      <li>Measure the effectiveness of features and A/B tests.</li>
-      <li>Send relevant communications where you have opted in to marketing.</li>
-    </ul>
-    <p>We do <strong>not</strong> use cookies to serve third-party advertising, build advertising profiles, or sell your data to data brokers.</p>
+    <h2>What we store in your browser</h2>
+    <table class="cookie-table">
+      <thead>
+        <tr><th>Name</th><th>Type</th><th>Purpose</th><th>Duration</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>sb-lqpqxlvyxlhqbtdqoqgd-auth-token</code></td>
+          <td><span class="cat-badge cat-essential">Strictly necessary</span><br/>Local storage</td>
+          <td>Keeps you logged in after you sign in. Set by our authentication provider's code (Supabase), only when you log in.</td>
+          <td>Until you log out or the session expires</td>
+        </tr>
+        <tr>
+          <td><code>cf_lang</code></td>
+          <td><span class="cat-badge cat-essential">Strictly necessary</span><br/>Local storage</td>
+          <td>Remembers the language you chose (for example <code>it</code>).</td>
+          <td>Until you clear your browser's site data</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Local storage stays in your browser. Your login session is sent to our authentication provider only to confirm that you are signed in; your language choice is never sent to us.</p>
   </div>
 
   <div class="divider"></div>
 
   <div class="section" id="s3">
     <div class="section-num">Section 3</div>
-    <h2>Categories of cookies</h2>
-    <p>We classify cookies by purpose. The categories align with the guidance of the Italian Garante and the ePrivacy Directive (2002/58/EC as amended):</p>
-
-    <h3>3.1 Strictly necessary (Essential)</h3>
-    <p>Required for the Platform to function. They cannot be switched off. They do not require consent under the ePrivacy Directive and GDPR because they are set in response to actions you take (e.g., logging in, setting a language). Examples: session tokens, CSRF protection tokens, load-balancing cookies.</p>
-
-    <h3>3.2 Functional</h3>
-    <p>Enable enhanced functionality and personalisation. They may be set by us or by third-party providers whose services we have added to our pages. If you do not allow these cookies, some services may not function properly. Examples: language preference, display theme.</p>
-
-    <h3>3.3 Analytics / Performance</h3>
-    <p>Allow us to count visits and measure traffic sources so we can improve the performance of the Platform. All information collected is aggregated and therefore anonymous. If you disable these cookies we will not know when you have visited. Examples: Matomo analytics.</p>
-
-    <h3>3.4 Marketing</h3>
-    <p>Set through our Platform by email marketing partners. They may be used to build a profile of your interests and show you relevant messages in our emails. They do not store directly personal information but are based on uniquely identifying your browser. Consent is required. Example: Mailgun tracking pixel in emails.</p>
+    <h2>Third parties</h2>
+    <p>Our pages load fonts and scripts from our own website, not from Google Fonts or other content networks, and they embed no third-party widgets, so browsing the site does not let other companies place cookies or see your visit.</p>
+    <p>If you choose "Continue with Google", you go to Google's own sign-in page. Google may set its own cookies there under <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">Google's cookie policy</a>. When you follow a link to a merchant's website, that website's own cookie policy applies.</p>
   </div>
 
   <div class="divider"></div>
 
   <div class="section" id="s4">
     <div class="section-num">Section 4</div>
-    <h2>Cookies we set</h2>
-    <p>The following table lists the first-party cookies and localStorage keys set by InviteBro:</p>
-
-    <table class="cookie-table">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Category</th>
-          <th>Purpose</th>
-          <th>Expiry</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><code>cf_session</code></td>
-          <td>Cookie (HTTP-only, Secure)</td>
-          <td><span class="cat-badge cat-essential">Essential</span></td>
-          <td>Maintains your login session server-side. Contains a randomly generated token; no personal data is stored in the cookie itself.</td>
-          <td>30 days (rolling)</td>
-        </tr>
-        <tr>
-          <td><code>cf_csrf</code></td>
-          <td>Cookie (SameSite=Strict)</td>
-          <td><span class="cat-badge cat-essential">Essential</span></td>
-          <td>Cross-Site Request Forgery protection token. Verified on every state-changing request.</td>
-          <td>Session</td>
-        </tr>
-        <tr>
-          <td><code>cf_cookie_consent</code></td>
-          <td>Cookie</td>
-          <td><span class="cat-badge cat-essential">Essential</span></td>
-          <td>Records your cookie consent choices so the banner is not shown on every page load.</td>
-          <td>12 months</td>
-        </tr>
-        <tr>
-          <td><code>cf_lang</code></td>
-          <td>localStorage</td>
-          <td><span class="cat-badge cat-functional">Functional</span></td>
-          <td>Stores your selected language (EN / IT / RU) so the correct locale is applied on return visits.</td>
-          <td>Persistent (until cleared)</td>
-        </tr>
-        <tr>
-          <td><code>cf_user_name</code><br/><code>cf_user_email</code><br/><code>cf_user_picture</code><br/><code>cf_google_token</code></td>
-          <td>localStorage</td>
-          <td><span class="cat-badge cat-essential">Essential</span></td>
-          <td>Client-side auth state: display name, email, avatar URL, and OAuth access token. Cleared on logout.</td>
-          <td>Persistent until logout</td>
-        </tr>
-        <tr>
-          <td><code>cf_accounts</code></td>
-          <td>localStorage</td>
-          <td><span class="cat-badge cat-essential">Essential</span></td>
-          <td>Demo-mode credential store. Stores email-to-name mappings for email/password accounts (no backend in current demo build).</td>
-          <td>Persistent until cleared</td>
-        </tr>
-        <tr>
-          <td><code>_pk_id.*</code></td>
-          <td>Cookie</td>
-          <td><span class="cat-badge cat-analytics">Analytics</span></td>
-          <td>Matomo analytics: identifies a unique visitor. The ID is random and not linked to personal data. IP is anonymised before storage.</td>
-          <td>13 months</td>
-        </tr>
-        <tr>
-          <td><code>_pk_ses.*</code></td>
-          <td>Cookie</td>
-          <td><span class="cat-badge cat-analytics">Analytics</span></td>
-          <td>Matomo analytics: marks an active session to attribute pageviews to a single visit.</td>
-          <td>30 minutes</td>
-        </tr>
-        <tr>
-          <td><code>cf_ab_variant</code></td>
-          <td>Cookie</td>
-          <td><span class="cat-badge cat-analytics">Analytics</span></td>
-          <td>A/B test bucket assignment. Ensures you see the same variant during and across visits. Contains only a variant identifier (e.g., "A" or "B").</td>
-          <td>30 days</td>
-        </tr>
-      </tbody>
-    </table>
+    <h2>Why there is no consent banner</h2>
+    <p>Under Article 122 of the Italian Privacy Code and the Garante's cookie guidelines of 10 June 2021, storing information that is strictly necessary to provide a service the user asked for does not require consent. Everything listed in Section 2 falls into that category, so we show no consent banner. If we ever add anything that needs consent, we will ask before storing it, and refusing will be as easy as accepting.</p>
   </div>
 
   <div class="divider"></div>
 
   <div class="section" id="s5">
     <div class="section-num">Section 5</div>
-    <h2>Third-party cookies</h2>
-    <p>Some cookies are placed by third-party services that appear on our pages. We have no direct control over these cookies; each third party's own privacy policy governs their use.</p>
-
-    <table class="cookie-table">
-      <thead>
-        <tr>
-          <th>Provider</th>
-          <th>Category</th>
-          <th>Purpose</th>
-          <th>Privacy policy</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Google Identity Services (GIS)</td>
-          <td><span class="cat-badge cat-essential">Essential</span></td>
-          <td>Powers the "Sign in with Google" OAuth popup. Google may set cookies on accounts.google.com domain during the authentication flow. We receive only the profile data you authorise.</td>
-          <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
-        </tr>
-        <tr>
-          <td>Google Fonts</td>
-          <td><span class="cat-badge cat-functional">Functional</span></td>
-          <td>Loads webfonts (Playfair Display, DM Sans, DM Mono) from Google's CDN. Google may log the request including your IP address. No personal cookie is set.</td>
-          <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
-        </tr>
-        <tr>
-          <td>Stripe</td>
-          <td><span class="cat-badge cat-essential">Essential</span></td>
-          <td>Payment processing. Stripe sets cookies for fraud prevention and to remember payment method details on their hosted fields. Only present on checkout pages.</td>
-          <td><a href="https://stripe.com/privacy" target="_blank" rel="noopener">stripe.com/privacy</a></td>
-        </tr>
-        <tr>
-          <td>Mailgun</td>
-          <td><span class="cat-badge cat-marketing">Marketing</span></td>
-          <td>Email delivery tracking. If you open a marketing email from us, a tracking pixel registers the open event. This can be disabled by blocking remote images in your email client.</td>
-          <td><a href="https://www.mailgun.com/legal/privacy-policy/" target="_blank" rel="noopener">mailgun.com/legal/privacy-policy</a></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <p>We review and update this list whenever new third-party integrations are added. The most recent audit was performed on 1 January 2026.</p>
+    <h2>How to remove stored data</h2>
+    <ul>
+      <li><strong>Log out</strong> to remove your login session.</li>
+      <li><strong>Clear site data</strong> for invitebro.it in your browser settings to remove everything, including your language choice. In most browsers this is under Settings › Privacy › Cookies and site data.</li>
+    </ul>
   </div>
 
   <div class="divider"></div>
 
   <div class="section" id="s6">
     <div class="section-num">Section 6</div>
-    <h2>Local storage and similar technologies</h2>
-    <p>In addition to cookies, we use the browser's <strong>localStorage</strong> API to persist certain preferences and authentication state on your device. Unlike cookies, localStorage data is never automatically sent to our servers with every request — it is read and written exclusively by client-side JavaScript running on the Platform.</p>
-    <p>The specific localStorage keys we use are listed in the table in Section 4. You can inspect and clear localStorage at any time using your browser's developer tools:</p>
-    <ul>
-      <li><strong>Chrome/Edge:</strong> DevTools → Application → Local Storage → <code>InviteBro.it</code> → right-click to delete individual keys or "Clear All".</li>
-      <li><strong>Firefox:</strong> DevTools → Storage → Local Storage → <code>InviteBro.it</code>.</li>
-      <li><strong>Safari:</strong> Web Inspector → Storage → Local Storage → <code>InviteBro.it</code>.</li>
-    </ul>
-    <p>We do not use <strong>IndexedDB</strong>, <strong>Web SQL</strong>, or <strong>Cache API</strong> for storing personal data.</p>
+    <h2>Changes to this policy</h2>
+    <p>We will update this policy whenever what we store changes. The version number and effective date at the top show the current version.</p>
   </div>
 
   <div class="divider"></div>
 
   <div class="section" id="s7">
     <div class="section-num">Section 7</div>
-    <h2>Managing your preferences</h2>
-
-    <h3>7.1 Cookie preference centre</h3>
-    <p>When you first visit the Platform, a cookie consent banner allows you to accept all cookies, reject non-essential cookies, or customise your preferences by category. You can change your preferences at any time by clicking <strong>"Cookie settings"</strong> in the footer of any page.</p>
-
-    <h3>7.2 Browser settings</h3>
-    <p>You can configure your browser to refuse some or all cookies, or to alert you when websites set or access cookies. Note that disabling strictly necessary cookies will prevent you from logging in or using core Platform features.</p>
-
-    <div class="opt-out-box">
-      <h3>Browser-specific instructions</h3>
-      <p><strong>Google Chrome:</strong> Settings → Privacy and security → Cookies and other site data → Block third-party cookies (or "See all site data and permissions" to manage per-site).</p>
-      <p><strong>Mozilla Firefox:</strong> Settings → Privacy &amp; Security → Enhanced Tracking Protection → Custom → select cookie blocking level. To clear cookies: Settings → Privacy &amp; Security → Cookies and Site Data → Clear Data.</p>
-      <p><strong>Apple Safari:</strong> Preferences → Privacy → "Prevent cross-site tracking" and "Block all cookies" (note: blocking all cookies may break sign-in).</p>
-      <p><strong>Microsoft Edge:</strong> Settings → Cookies and site permissions → Cookies and site data → Manage and delete cookies.</p>
-    </div>
-
-    <h3>7.3 Opt-out tools</h3>
-    <p>For analytics cookies specifically, Matomo respects the browser's <code>Do Not Track</code> signal and also provides an opt-out mechanism:</p>
-    <ul>
-      <li><strong>Matomo opt-out:</strong> Available via the cookie preference centre. Sets a persistent <code>mtm_consent_removed</code> cookie in your browser. Clearing your cookies will reset this preference — return to the preference centre to re-apply.</li>
-      <li><strong>Google opt-out (for GIS):</strong> You can manage what data Google collects via <a href="https://myaccount.google.com/data-and-privacy" target="_blank" rel="noopener">myaccount.google.com/data-and-privacy</a>.</li>
-    </ul>
-
-    <h3>7.4 Effect of disabling cookies</h3>
-    <p>Disabling essential cookies will prevent you from logging in, maintaining a session, or using the code-sharing features of the Platform. Disabling functional cookies means your language preference will not be saved between visits. Disabling analytics cookies has no effect on the features you can use; we will simply have less data for product improvements.</p>
-  </div>
-
-  <div class="divider"></div>
-
-  <div class="section" id="s8">
-    <div class="section-num">Section 8</div>
-    <h2>Do Not Track</h2>
-    <p>Some browsers include a "Do Not Track" (DNT) feature that signals to websites that you do not want your browsing activity tracked. There is currently no universally accepted standard for how websites should respond to DNT signals.</p>
-    <p>However, <strong>Matomo analytics</strong> — the only analytics tool we use — is configured to honour DNT signals. If your browser sends a DNT header, Matomo will not track your visit. No cross-site tracking of any kind is performed by InviteBro regardless of DNT status.</p>
-    <p>We do not use advertising networks or retargeting services, so third-party ad tracking is not applicable to the InviteBro Platform.</p>
-  </div>
-
-  <div class="divider"></div>
-
-  <div class="section" id="s9">
-    <div class="section-num">Section 9</div>
-    <h2>Changes to this policy</h2>
-    <p>We may update this Cookie Policy to reflect new technologies, legal requirements, or changes in our cookie usage. When we add new non-essential cookies we will update this page and, where required by the ePrivacy Directive and GDPR, seek fresh consent via the cookie preference centre.</p>
-    <p>The "Effective date" at the top of this page indicates when the policy was last revised. Material changes will be highlighted in the cookie consent banner for 30 days following the update.</p>
-  </div>
-
-  <div class="divider"></div>
-
-  <div class="section" id="s10">
-    <div class="section-num">Section 10</div>
     <h2>Contact</h2>
-    <p>If you have any questions about our use of cookies or this Cookie Policy, please contact us:</p>
-    <ul>
-      <li><strong>Data Protection Officer:</strong> <a href="mailto:privacy@InviteBro.it">privacy@InviteBro.it</a></li>
-      <li><strong>General enquiries:</strong> <a href="mailto:support@InviteBro.it">support@InviteBro.it</a></li>
-      <li><strong>Registered office:</strong> InviteBro S.r.l., Via Torino 12, 20123 Milan, Italy</li>
-    </ul>
-    <p>You also have the right to lodge a complaint with the Italian supervisory authority, the <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>), if you believe that our use of cookies violates applicable data protection law.</p>
+    <p>Questions about this policy: <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}</a>. Our full contact details are in the <a href="privacy.html#contact">Privacy Policy</a>.</p>
   </div>
 
 </div>
@@ -394,8 +202,9 @@
     <a href="tos.html">Terms of Service</a>
     <a href="privacy.html">Privacy Policy</a>
     <a href="cookies.html">Cookie Policy</a>
+    <a href="privacy.html#contact">Contact</a>
   </div>
-  <div class="footer-vat">© 2026 InviteBro S.r.l. · P.IVA IT12345678901 · Milan, Italy</div>
+  <div class="footer-vat">© 2026 InviteBro</div>
 </footer>
 
 </body>
