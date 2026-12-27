@@ -8,6 +8,6 @@
  *   by email, matching the Privacy Policy.
  */
 window.SITE_CONFIG = {
-  privacyEmail: '',
+  privacyEmail: 'nikita.konoplev@pec.it',
   accountDeletionEnabled: false,
 };
