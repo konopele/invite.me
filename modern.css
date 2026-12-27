@@ -847,3 +847,33 @@ footer { background: var(--bg-2) !important; }
 
 /* Referral disclosure above the footer on pages that list codes */
 .referral-disclosure { max-width: 760px !important; margin: 40px auto 0 !important; padding: 0 16px !important; text-align: center !important; font-size: 12px !important; line-height: 1.6 !important; color: var(--text-3) !important; }
+
+/* ── Header auth area (header-auth.js) ─────────────────────────────── */
+/* Hidden until the session is known, so visitors and members never see the wrong buttons. */
+#nav-auth-logged-out, #nav-auth-logged-in { display: none !important; }
+html.ha-out #nav-auth-logged-out { display: flex !important; gap: 8px; align-items: center; }
+html.ha-in  #nav-auth-logged-in  { display: flex !important; align-items: center; }
+.ha-btn { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: var(--radius); font-family: var(--font-body); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; border: 1px solid var(--border-2); color: var(--text); background: transparent; }
+.ha-btn.ha-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ha-btn:hover { border-color: var(--accent-2); }
+.ha-wrap { position: relative; }
+.ha-trigger { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border: 1px solid var(--border-2); border-radius: 999px; background: var(--surface); color: var(--text); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; }
+.ha-trigger:hover, .ha-trigger[aria-expanded="true"] { border-color: var(--accent-2); }
+.ha-trigger:focus-visible, .ha-menu [role="menuitem"]:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.ha-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.ha-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ha-caret { font-size: 10px; color: var(--text-3); }
+.ha-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; max-width: calc(100vw - 24px); background: var(--surface); border: 1px solid var(--border-2); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); padding: 6px; z-index: 1000; }
+.ha-menu[hidden] { display: none; }
+.ha-head { padding: 10px 12px 8px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.ha-head-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.ha-head-mail { font-size: 12px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ha-menu [role="menuitem"] { display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; border-radius: 8px; background: none; color: var(--text-2); font-family: var(--font-body); font-size: 14px; text-decoration: none; cursor: pointer; }
+.ha-menu [role="menuitem"]:hover, .ha-menu [role="menuitem"]:focus { background: var(--surface-2); color: var(--text); }
+.ha-menu .ha-logout { border-top: 1px solid var(--border); border-radius: 0 0 8px 8px; margin-top: 4px; }
+.ha-nav-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+@media (max-width: 640px) {
+  .ha-name, .ha-caret { display: none; }
+  .ha-trigger { padding: 3px; }
+  .ha-btn { padding: 6px 10px; font-size: 12px; }
+}

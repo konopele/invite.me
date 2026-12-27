@@ -82,7 +82,10 @@
 
 <nav>
   <a href="index.html" class="nav-logo">Invite<span>Bro</span></a>
-  <a href="javascript:history.back()" class="nav-back">← Back</a>
+  <div class="ha-nav-right">
+    <a href="javascript:history.back()" class="nav-back">← Back</a>
+    <div id="nav-auth-logged-out" data-ha-auto></div><div id="nav-auth-logged-in"></div>
+  </div>
 </nav>
 
 <div class="page-hero">
@@ -331,5 +334,8 @@
   <div class="footer-vat">© 2026 InviteBro</div>
 </footer>
 
+<script src="vendor/supabase-js-2.120.0.js"></script>
+<script src="supabase.js"></script>
+<script src="header-auth.js"></script>
 </body>
 </html>

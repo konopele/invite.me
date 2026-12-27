@@ -131,39 +131,9 @@ const Auth = (() => {
   }
 
   // ── Nav state ──────────────────────────────────────────────────────────────
+  // The header is drawn by header-auth.js from the live Supabase session; kept for pages that still call it.
   function applyNavState() {
-    const user = getUser();
-    const out = document.getElementById('nav-auth-logged-out');
-    const inn = document.getElementById('nav-auth-logged-in');
-    if (!out || !inn) return;
-
-    if (user) {
-      out.style.display = 'none';
-      inn.style.display = 'flex';
-      const nameEl = document.getElementById('nav-user-name');
-      if (nameEl) nameEl.textContent = user.name.split(' ')[0];
-      // Avatar and name open the account page.
-      for (const id of ['nav-user-name', 'nav-user-avatar']) {
-        const el = document.getElementById(id);
-        if (el) { el.style.cursor = 'pointer'; el.title = 'Account'; el.onclick = () => { window.location.href = 'account.html'; }; }
-      }
-      const avatarEl = document.getElementById('nav-user-avatar');
-      if (avatarEl) {
-        if (user.picture) {
-          avatarEl.style.backgroundImage = `url('${user.picture}')`;
-          avatarEl.style.backgroundSize  = 'cover';
-          avatarEl.textContent = '';
-        } else {
-          avatarEl.textContent = (user.name.charAt(0) || '?').toUpperCase();
-        }
-      }
-    } else {
-      out.style.display = 'flex';
-      inn.style.display = 'none';
-    }
-
-    const logoutBtn = document.getElementById('nav-logout-btn');
-    if (logoutBtn) logoutBtn.onclick = e => { e.preventDefault(); logout(); };
+    if (window.HeaderAuth) HeaderAuth.render();
   }
 
   // Legacy shim — kept so old pages that still call saveUser() don't crash

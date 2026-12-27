@@ -12,6 +12,7 @@
   <script src="supabase.js"></script>
   <script src="lang-switcher.js"></script>
   <script src="auth.js"></script>
+<script src="header-auth.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -211,12 +212,6 @@
     .btn-logout:hover { border-color: var(--rust); color: var(--rust); }
 
     /* Already-logged-in banner */
-    .already-in { display: none; flex-direction: column; align-items: center; text-align: center; padding: 48px 24px; gap: 16px; }
-    .already-in.show { display: flex; }
-    .already-in-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--rust); color: #fff; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 3px solid var(--border); }
-    .already-in-name { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
-    .already-in-email { font-size: 13px; color: var(--muted); }
-    .already-in-btns { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 8px; }
 
     @media (max-width: 900px) {
       .auth-layout { grid-template-columns: 1fr; }
@@ -244,11 +239,7 @@
         <a href="signup.html" class="btn btn-primary" data-i18n="nav_signup">Sign up free</a>
       </div>
       <!-- Logged in -->
-      <div id="nav-auth-logged-in">
-        <div class="nav-user-avatar" id="nav-user-avatar"></div>
-        <span class="nav-user-name" id="nav-user-name"></span>
-        <button class="btn-logout" id="nav-logout-btn" data-i18n="nav_logout">Log out</button>
-      </div>
+      <div id="nav-auth-logged-in"></div>
     </div>
   </nav>
 
@@ -291,17 +282,6 @@
     <!-- RIGHT FORM PANEL -->
     <div class="auth-form-wrap">
       <div class="auth-form-inner">
-
-        <!-- Already logged in banner (shown if user visits login while logged in) -->
-        <div class="already-in" id="already-in-banner">
-          <div class="already-in-avatar" id="already-in-avatar"></div>
-          <div class="already-in-name" id="already-in-name"></div>
-          <div class="already-in-email" id="already-in-email"></div>
-          <div class="already-in-btns">
-            <a href="explore.html" class="btn-submit" style="text-decoration:none;text-align:center" data-i18n="already_explore">Continue to Explore →</a>
-            <button class="btn-logout" style="width:100%" id="already-logout-btn" data-i18n="already_logout">Log out and switch account</button>
-          </div>
-        </div>
 
         <!-- Normal login form (hidden when already logged in) -->
         <div id="login-form-wrap">
@@ -367,7 +347,6 @@
 const T = {
   en: {
     nav_signup:'Sign up free', nav_logout:'Log out',
-    already_explore:'Continue to Explore →', already_logout:'Log out and switch account',
     panel_eyebrow:'Community · Shared codes',
     panel_heading:'Welcome<br/>back to<br/><em>InviteBro</em>',
     panel_sub:'Your codes, your community — always there when you return.',
@@ -385,7 +364,6 @@ const T = {
   },
   it: {
     nav_signup:'Registrati gratis', nav_logout:'Esci',
-    already_explore:'Vai a Esplora →', already_logout:'Esci e cambia account',
     panel_eyebrow:'Community · Codici condivisi',
     panel_heading:'Bentornato<br/>su<br/><em>InviteBro</em>',
     panel_sub:'I tuoi codici, la tua community — sempre lì quando torni.',
@@ -403,7 +381,6 @@ const T = {
   },
   ru: {
     nav_signup:'Регистрация', nav_logout:'Выйти',
-    already_explore:'Перейти к каталогу →', already_logout:'Выйти и сменить аккаунт',
     panel_eyebrow:'Сообщество · Коды участников',
     panel_heading:'С возвращением<br/>в<br/><em>InviteBro</em>',
     panel_sub:'Ваши коды, ваше сообщество — всегда здесь.',
@@ -502,19 +479,6 @@ LangSwitcher.init('lang-sw', lang, setLang);
 applyLang();
 Auth.applyNavState();
 
-(function checkAlreadyLoggedIn() {
-  const user = Auth.getUser();
-  if (!user) return;
-  document.getElementById('login-form-wrap').style.display = 'none';
-  const banner = document.getElementById('already-in-banner');
-  banner.classList.add('show');
-  const av = document.getElementById('already-in-avatar');
-  if (user.picture) { av.style.backgroundImage=`url('${user.picture}')`; av.style.backgroundSize='cover'; av.textContent=''; }
-  else av.textContent = user.name.charAt(0).toUpperCase();
-  document.getElementById('already-in-name').textContent  = user.name;
-  document.getElementById('already-in-email').textContent = user.email;
-  document.getElementById('already-logout-btn').addEventListener('click', () => Auth.logout());
-})();
 </script>
 </body>
 </html>

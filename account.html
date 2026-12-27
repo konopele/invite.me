@@ -10,6 +10,7 @@
   <script src="supabase.js"></script>
   <script src="site-config.js"></script>
   <script src="auth.js"></script>
+<script src="header-auth.js"></script>
   <link rel="stylesheet" href="modern.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,7 +47,10 @@
 <body>
   <nav class="acc-nav">
     <a href="index.html" class="acc-logo">Invite<span>Bro</span></a>
-    <a href="explore.html" class="acc-back" data-i18n="back">← Back to codes</a>
+    <div class="ha-nav-right">
+      <a href="explore.html" class="acc-back" data-i18n="back">← Back to codes</a>
+      <div id="nav-auth-logged-out" data-ha-auto></div><div id="nav-auth-logged-in"></div>
+    </div>
   </nav>
 
   <main>
