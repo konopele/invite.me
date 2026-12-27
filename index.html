@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InviteBro — codici invito e referral dalla community</title>
-  <meta name="description" content="InviteBro è la piattaforma per condividere codici invito e link referral. Trova sconti verificati dalla community e guadagna bonus insieme." />
+  <meta name="description" content="InviteBro è la piattaforma per condividere codici invito e link referral. Trova codici sconto condivisi dalla community e guadagna bonus insieme." />
   <meta name="keywords" content="codice invito, codice referral, link referral, codice sconto, promo, InviteBro" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://invitebro.it/" />
@@ -13,7 +13,7 @@
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://invitebro.it/" />
   <meta property="og:title"       content="InviteBro — codici invito e referral dalla community" />
-  <meta property="og:description" content="InviteBro è la piattaforma per condividere codici invito e link referral. Trova sconti verificati dalla community e guadagna bonus insieme." />
+  <meta property="og:description" content="InviteBro è la piattaforma per condividere codici invito e link referral. Trova codici sconto condivisi dalla community e guadagna bonus insieme." />
   <meta property="og:image"       content="https://invitebro.it/og-image.png" />
   <meta property="og:locale"      content="it_IT" />
   <meta property="og:locale:alternate" content="en_US" />
@@ -21,7 +21,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="InviteBro — codici invito e referral dalla community" />
-  <meta name="twitter:description" content="InviteBro è la piattaforma per condividere codici invito e link referral. Trova sconti verificati dalla community e guadagna bonus insieme." />
+  <meta name="twitter:description" content="InviteBro è la piattaforma per condividere codici invito e link referral. Trova codici sconto condivisi dalla community e guadagna bonus insieme." />
   <meta name="twitter:image"       content="https://invitebro.it/og-image.png" />
 
   <link rel="stylesheet" href="fonts.css"/>
@@ -240,7 +240,6 @@
       <li><a href="#codes" data-i18n="nav_codes"></a></li>
       <li><a href="#invites" data-i18n="nav_invites"></a></li>
       <li><a href="explore.html" data-i18n="nav_merchants"></a></li>
-      <li><a href="#premium" data-i18n="nav_premium"></a></li>
     </ul>
     <div class="nav-right">
       <div id="lang-sw"></div>
@@ -270,9 +269,9 @@
         <a href="signup.html" class="btn btn-ghost btn-lg" data-i18n="hero_cta2"></a>
       </div>
       <div class="hero-stats">
-        <div><div class="stat-num">12,400+</div><div class="stat-label" data-i18n="stat_codes"></div></div>
-        <div><div class="stat-num">840+</div><div class="stat-label" data-i18n="stat_merchants"></div></div>
-        <div><div class="stat-num">38k</div><div class="stat-label" data-i18n="stat_members"></div></div>
+        <div><div class="stat-num">€0</div><div class="stat-label" data-i18n="stat_codes"></div></div>
+        <div><div class="stat-num">0</div><div class="stat-label" data-i18n="stat_merchants"></div></div>
+        <div><div class="stat-num">EU</div><div class="stat-label" data-i18n="stat_members"></div></div>
       </div>
     </div>
 
@@ -281,17 +280,17 @@
 
       <div class="code-card card-1">
         <div class="card-merchant">
-          <div class="merchant-icon" style="background:#fff0eb;">🛒</div>
-          <div><div class="merchant-name">Zalando</div><div class="merchant-cat" data-i18n="cat_fashion"></div></div>
-          <div class="discount-tag">−20%</div>
+          <div class="merchant-icon" style="background:#fff0eb;">🚌</div>
+          <div><div class="merchant-name">Itabus</div><div class="merchant-cat" data-i18n="cat_travel"></div></div>
+          <div class="discount-tag">−15%</div>
         </div>
         <div class="code-block">
-          <span class="code-text">ZALA20IT</span>
-          <button class="copy-btn" onclick="copyCode(this,'ZALA20IT')" data-i18n="copy"></button>
+          <span class="code-text">PRENOTA15</span>
+          <button class="copy-btn" onclick="copyCode(this,'PRENOTA15')" data-i18n="copy"></button>
         </div>
         <div class="card-meta">
-          <span class="verified-badge" data-i18n="verified"></span>
-          <span data-i18n="expires"></span>
+          <span class="verified-badge" data-i18n="promo_lbl"></span>
+          <span data-i18n="no_expiry"></span>
         </div>
       </div>
 
@@ -301,11 +300,11 @@
           <div><div class="merchant-name">Uber</div><div class="merchant-cat" data-i18n="cat_mobility"></div></div>
         </div>
         <div class="code-block">
-          <span class="code-text">UBER-MARCO9</span>
-          <button class="copy-btn" onclick="copyCode(this,'UBER-MARCO9')" data-i18n="copy"></button>
+          <span class="code-text">YOUR-CODE</span>
+          <button class="copy-btn" onclick="copyCode(this,'YOUR-CODE')" data-i18n="copy"></button>
         </div>
         <div class="card-meta">
-          <span class="premium-badge">⭐ Premium</span>
+          <span class="premium-badge" data-i18n="example"></span>
           <span data-i18n="invite_bonus"></span>
         </div>
       </div>
@@ -314,15 +313,14 @@
         <div class="card-merchant">
           <div class="merchant-icon" style="background:#f0fff4;">🍕</div>
           <div><div class="merchant-name">Deliveroo</div><div class="merchant-cat" data-i18n="cat_food"></div></div>
-          <div class="discount-tag">−€3</div>
         </div>
         <div class="code-block">
-          <span class="code-text">DELIV3FREE</span>
-          <button class="copy-btn" onclick="copyCode(this,'DELIV3FREE')" data-i18n="copy"></button>
+          <span class="code-text">ADD-YOURS</span>
+          <button class="copy-btn" onclick="copyCode(this,'ADD-YOURS')" data-i18n="copy"></button>
         </div>
         <div class="card-meta">
-          <span class="verified-badge" data-i18n="verified"></span>
-          <span data-i18n="first_order"></span>
+          <span class="premium-badge" data-i18n="example"></span>
+          <span data-i18n="invite_link"></span>
         </div>
       </div>
     </div>
@@ -331,24 +329,26 @@
   <!-- TICKER -->
   <div class="ticker-wrap" aria-hidden="true">
     <div class="ticker-track">
-      <div class="ticker-item">Zalando <span>ZALA20IT</span></div>
-      <div class="ticker-item">Amazon Prime <span>PRIMEIT25</span></div>
-      <div class="ticker-item">Deliveroo <span>DELIV3FREE</span></div>
-      <div class="ticker-item">Satispay <span>SATI5BACK</span></div>
-      <div class="ticker-item">DAZN <span>DAZN-SPORT</span></div>
-      <div class="ticker-item">Enel <span>ENELGREEN</span></div>
-      <div class="ticker-item">TicketOne <span>TICKET10</span></div>
-      <div class="ticker-item">Booking.com <span>BOOK15OFF</span></div>
-      <div class="ticker-item">Revolut <span>REV-MARCO</span></div>
-      <div class="ticker-item">Zalando <span>ZALA20IT</span></div>
-      <div class="ticker-item">Amazon Prime <span>PRIMEIT25</span></div>
-      <div class="ticker-item">Deliveroo <span>DELIV3FREE</span></div>
-      <div class="ticker-item">Satispay <span>SATI5BACK</span></div>
-      <div class="ticker-item">DAZN <span>DAZN-SPORT</span></div>
-      <div class="ticker-item">Enel <span>ENELGREEN</span></div>
-      <div class="ticker-item">TicketOne <span>TICKET10</span></div>
-      <div class="ticker-item">Booking.com <span>BOOK15OFF</span></div>
-      <div class="ticker-item">Revolut <span>REV-MARCO</span></div>
+      <div class="ticker-item">Itabus <span>PRENOTA15</span></div>
+      <div class="ticker-item">Zalando</div>
+      <div class="ticker-item">Deliveroo</div>
+      <div class="ticker-item">Uber</div>
+      <div class="ticker-item">Revolut</div>
+      <div class="ticker-item">Booking.com</div>
+      <div class="ticker-item">DAZN</div>
+      <div class="ticker-item">Satispay</div>
+      <div class="ticker-item">Trenitalia</div>
+      <div class="ticker-item">Airbnb</div>
+      <div class="ticker-item">Itabus <span>PRENOTA15</span></div>
+      <div class="ticker-item">Zalando</div>
+      <div class="ticker-item">Deliveroo</div>
+      <div class="ticker-item">Uber</div>
+      <div class="ticker-item">Revolut</div>
+      <div class="ticker-item">Booking.com</div>
+      <div class="ticker-item">DAZN</div>
+      <div class="ticker-item">Satispay</div>
+      <div class="ticker-item">Trenitalia</div>
+      <div class="ticker-item">Airbnb</div>
     </div>
   </div>
 
@@ -370,71 +370,33 @@
     <div class="section-label" data-i18n="cats_label"></div>
     <h2 class="section-title" data-i18n="cats_title"></h2>
     <div class="cats-grid">
-      <a href="#" class="cat-pill"><div class="cat-icon">🛒</div><div class="cat-name" data-i18n="cat_fashion"></div><div class="cat-count">1,240 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">🍕</div><div class="cat-name" data-i18n="cat_food"></div><div class="cat-count">380 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">✈️</div><div class="cat-name" data-i18n="cat_travel"></div><div class="cat-count">920 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">🚗</div><div class="cat-name" data-i18n="cat_mobility"></div><div class="cat-count">215 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">💳</div><div class="cat-name" data-i18n="cat_fintech"></div><div class="cat-count">540 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">🎮</div><div class="cat-name" data-i18n="cat_gaming"></div><div class="cat-count">310 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">📱</div><div class="cat-name" data-i18n="cat_tech"></div><div class="cat-count">680 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">⚡</div><div class="cat-name" data-i18n="cat_energy"></div><div class="cat-count">92 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">💊</div><div class="cat-name" data-i18n="cat_health"></div><div class="cat-count">175 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">🎓</div><div class="cat-name" data-i18n="cat_edu"></div><div class="cat-count">230 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">🏠</div><div class="cat-name" data-i18n="cat_home"></div><div class="cat-count">415 <span data-i18n="codes_word"></span></div></a>
-      <a href="#" class="cat-pill"><div class="cat-icon">🎬</div><div class="cat-name" data-i18n="cat_stream"></div><div class="cat-count">190 <span data-i18n="codes_word"></span></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">🛒</div><div class="cat-name" data-i18n="cat_fashion"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">🍕</div><div class="cat-name" data-i18n="cat_food"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">✈️</div><div class="cat-name" data-i18n="cat_travel"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">🚗</div><div class="cat-name" data-i18n="cat_mobility"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">💳</div><div class="cat-name" data-i18n="cat_fintech"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">🎮</div><div class="cat-name" data-i18n="cat_gaming"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">📱</div><div class="cat-name" data-i18n="cat_tech"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">⚡</div><div class="cat-name" data-i18n="cat_energy"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">💊</div><div class="cat-name" data-i18n="cat_health"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">🎓</div><div class="cat-name" data-i18n="cat_edu"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">🏠</div><div class="cat-name" data-i18n="cat_home"></div></a>
+      <a href="explore.html" class="cat-pill"><div class="cat-icon">🎬</div><div class="cat-name" data-i18n="cat_stream"></div></a>
     </div>
   </section>
 
-  <!-- PREMIUM -->
-  <section class="premium-section" id="premium">
-    <div>
-      <div class="section-label" data-i18n="premium_label"></div>
-      <h2 class="section-title" data-i18n="premium_title"></h2>
-      <p class="section-sub" style="margin-bottom:32px;" data-i18n="premium_sub"></p>
-      <div style="display:flex;gap:24px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:8px;font-size:14px;"><span style="color:var(--rust)">✓</span><span data-i18n="perk_vat"></span></div>
-        <div style="display:flex;align-items:center;gap:8px;font-size:14px;"><span style="color:var(--rust)">✓</span><span data-i18n="perk_invoice"></span></div>
-        <div style="display:flex;align-items:center;gap:8px;font-size:14px;"><span style="color:var(--rust)">✓</span><span data-i18n="perk_cancel"></span></div>
-      </div>
-    </div>
-    <div class="premium-cards">
-      <div class="plan-card">
-        <div class="plan-icon free-icon">🆓</div>
-        <div class="plan-info"><div class="plan-name" data-i18n="plan_free"></div><div class="plan-desc" data-i18n="plan_free_desc"></div></div>
-        <div class="plan-price"><div class="plan-amount">€0</div><div class="plan-period" data-i18n="plan_forever"></div></div>
-      </div>
-      <div class="plan-card featured">
-        <div class="plan-icon pro-icon">⭐</div>
-        <div class="plan-info"><div class="plan-name">Pro</div><div class="plan-desc" data-i18n="plan_pro_desc"></div></div>
-        <div class="plan-price"><div class="plan-amount">€4.90</div><div class="plan-period" data-i18n="plan_mo"></div></div>
-      </div>
-      <div class="plan-card">
-        <div class="plan-icon biz-icon">🏢</div>
-        <div class="plan-info"><div class="plan-name">Business</div><div class="plan-desc" data-i18n="plan_biz_desc"></div></div>
-        <div class="plan-price"><div class="plan-amount">€14.90</div><div class="plan-period" data-i18n="plan_mo"></div></div>
-      </div>
-      <div class="boost-card">
-        <span style="font-size:24px;">⚡</span>
-        <div class="boost-card-text">
-          <div class="boost-card-title" data-i18n="boost_title"></div>
-          <div class="boost-card-desc" data-i18n="boost_desc"></div>
-        </div>
-        <a href="#" class="btn btn-primary" style="white-space:nowrap;" data-i18n="boost_cta"></a>
-      </div>
-    </div>
-  </section>
 
   <!-- TRUST -->
   <section class="trust-section" id="merchants">
     <div class="section-label" style="color:var(--rust)" data-i18n="trust_label"></div>
     <h2 class="section-title" style="color:var(--paper)" data-i18n="trust_title"></h2>
     <div class="trust-grid">
-      <div class="trust-item"><div class="trust-icon">🗳️</div><div class="trust-title" data-i18n="trust1_title"></div><div class="trust-desc" data-i18n="trust1_desc"></div></div>
-      <div class="trust-item"><div class="trust-icon">🛡️</div><div class="trust-title" data-i18n="trust2_title"></div><div class="trust-desc" data-i18n="trust2_desc"></div></div>
-      <div class="trust-item"><div class="trust-icon">📊</div><div class="trust-title" data-i18n="trust3_title"></div><div class="trust-desc" data-i18n="trust3_desc"></div></div>
-      <div class="trust-item"><div class="trust-icon">🔗</div><div class="trust-title" data-i18n="trust4_title"></div><div class="trust-desc" data-i18n="trust4_desc"></div></div>
-      <div class="trust-item"><div class="trust-icon">📝</div><div class="trust-title" data-i18n="trust5_title"></div><div class="trust-desc" data-i18n="trust5_desc"></div></div>
-      <div class="trust-item"><div class="trust-icon">⚖️</div><div class="trust-title" data-i18n="trust6_title"></div><div class="trust-desc" data-i18n="trust6_desc"></div></div>
+      <div class="trust-item"><div class="trust-icon">🤝</div><div class="trust-title" data-i18n="trust1_title"></div><div class="trust-desc" data-i18n="trust1_desc"></div></div>
+      <div class="trust-item"><div class="trust-icon">💸</div><div class="trust-title" data-i18n="trust2_title"></div><div class="trust-desc" data-i18n="trust2_desc"></div></div>
+      <div class="trust-item"><div class="trust-icon">🚩</div><div class="trust-title" data-i18n="trust3_title"></div><div class="trust-desc" data-i18n="trust3_desc"></div></div>
+      <div class="trust-item"><div class="trust-icon">🚫</div><div class="trust-title" data-i18n="trust4_title"></div><div class="trust-desc" data-i18n="trust4_desc"></div></div>
+      <div class="trust-item"><div class="trust-icon">🇪🇺</div><div class="trust-title" data-i18n="trust5_title"></div><div class="trust-desc" data-i18n="trust5_desc"></div></div>
+      <div class="trust-item"><div class="trust-icon">📦</div><div class="trust-title" data-i18n="trust6_title"></div><div class="trust-desc" data-i18n="trust6_desc"></div></div>
     </div>
   </section>
 
@@ -452,25 +414,19 @@
       <div>
         <div class="footer-logo">Invite<span>Bro</span></div>
         <div class="footer-tagline" data-i18n="footer_tagline"></div>
-        <div class="footer-gdpr">🔒 GDPR</div>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer_platform"></h4>
         <ul>
-          <li><a href="#" data-i18n="nav_codes"></a></li>
-          <li><a href="#" data-i18n="nav_invites"></a></li>
-          <li><a href="#" data-i18n="footer_verified"></a></li>
-          <li><a href="#" data-i18n="cats_label"></a></li>
-          <li><a href="#" data-i18n="footer_new"></a></li>
+          <li><a href="explore.html" data-i18n="nav_codes"></a></li>
+          <li><a href="#invites" data-i18n="cats_label"></a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer_account"></h4>
         <ul>
-          <li><a href="#" data-i18n="nav_signup"></a></li>
-          <li><a href="#" data-i18n="nav_login"></a></li>
-          <li><a href="#" data-i18n="footer_premium"></a></li>
-          <li><a href="#" data-i18n="footer_mod"></a></li>
+          <li><a href="signup.html" data-i18n="nav_signup"></a></li>
+          <li><a href="login.html" data-i18n="nav_login"></a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -529,7 +485,7 @@
       "name": "InviteBro — codici invito e referral dalla community",
       "isPartOf": { "@id": "https://invitebro.it/#website" },
       "about": { "@id": "https://invitebro.it/#organization" },
-      "description": "InviteBro è la piattaforma per condividere codici invito e link referral. Trova sconti verificati dalla community e guadagna bonus insieme."
+      "description": "InviteBro è la piattaforma per condividere codici invito e link referral. Trova codici sconto condivisi dalla community e guadagna bonus insieme."
     }
   ]
 }
@@ -546,54 +502,45 @@ const T = {
   en: {
     page_title: 'InviteBro — Community Promo & Invite Codes',
     // nav
-    nav_codes: 'Promo Codes', nav_invites: 'Invites', nav_merchants: 'Merchants', nav_premium: 'Premium',
+    nav_codes: 'Promo Codes', nav_invites: 'Invites', nav_merchants: 'Merchants',
     nav_login: 'Log in', nav_signup: 'Sign up free', nav_logout: 'Log out', nav_explore: 'Explore codes',
     // hero
     hero_eyebrow: 'International community · Earn referral rewards',
     hero_h1: 'Share your invite links.<br/>Earn <em>real rewards</em>.',
-    hero_sub: 'Share your personal referral codes across 840+ top brands. Every friend who signs up earns you cash bonuses, credits, and exclusive perks — automatically.',
+    hero_sub: 'Share your personal referral codes for the brands you use. When a friend signs up through your link, the brand may reward you both.',
     hero_cta1: 'Start earning →', hero_cta2: 'Browse codes',
-    stat_codes: 'Active codes', stat_merchants: 'Verified merchants', stat_members: 'Community members',
+    stat_codes: 'Cost to join', stat_merchants: 'Ads and trackers', stat_members: 'Data hosting',
     // cards
     cat_fashion: 'Fashion & Apparel', cat_mobility: 'Mobility & Transport', cat_food: 'Food Delivery',
     copy: 'Copy', copied: 'Copied!',
-    verified: '✓ Verified', expires: 'Expires: 31/07/2026',
-    invite_bonus: '💰 You earn €5 · Friend earns €5', first_order: 'First order',
+    example: 'Example', promo_lbl: 'Promo code', no_expiry: 'No expiry',
+    invite_bonus: '💰 Bonus set by the brand', invite_link: 'Invite link',
     // how
     how_label: 'How it works',
     how_title: 'Share an invite link.<br/>Watch the <em>rewards roll in</em>.',
     how_sub: 'Four steps from signing up to earning your first referral bonus.',
-    step1_title: 'Pick a brand', step1_desc: 'Browse 840+ community-verified merchants. Filter by category, bonus size, or success rate.',
+    step1_title: 'Pick a brand', step1_desc: 'Browse merchants by category and find the codes members have shared.',
     step2_title: 'Share your invite link', step2_desc: 'Post your personal referral code anywhere — social media, WhatsApp, email. It takes 30 seconds.',
-    step3_title: 'A friend signs up', step3_desc: 'When someone registers through your link, both of you get the referral bonus — automatically.',
+    step3_title: 'A friend signs up', step3_desc: 'When someone registers through your link, the brand\'s referral programme decides who gets which bonus.',
     step4_title: 'Collect your reward', step4_desc: 'Cash bonuses, account credits, free months — paid directly by the brand. No middleman, no fees.',
     // categories
     cats_label: 'Categories', cats_title: 'Find a code<br/>for every need',
     cat_travel: 'Travel', cat_fintech: 'Fintech', cat_gaming: 'Gaming', cat_tech: 'Tech',
     cat_energy: 'Energy', cat_health: 'Health', cat_edu: 'Education', cat_home: 'Home', cat_stream: 'Streaming',
     codes_word: 'codes',
-    // premium
-    premium_label: 'Plans & Pricing',
-    premium_title: 'Maximize<br/>your visibility',
-    premium_sub: 'Premium accounts get your codes to the top of results. Single Boost works without a subscription.',
-    perk_vat: 'Prices incl. VAT (22%)', perk_invoice: 'Electronic invoice available', perk_cancel: 'Cancel anytime',
-    plan_free: 'Free', plan_free_desc: 'Add codes, standard visibility', plan_forever: 'forever',
-    plan_pro_desc: 'Priority visibility · Verified badge', plan_mo: '/ mo incl. VAT',
-    plan_biz_desc: 'Merchant dashboard · Analytics',
-    boost_title: 'Single Boost', boost_desc: 'Pin a code to the top for 7 days · €1.99', boost_cta: 'Activate',
     // trust
-    trust_label: 'Community Governance', trust_title: 'Merchants are verified<br/>by real people',
-    trust1_title: 'Community voting', trust1_desc: 'Every proposed merchant is reviewed by members. A minimum threshold of positive votes is required for approval.',
-    trust2_title: 'Verified moderators', trust2_desc: 'A team of moderators reviews reports and can revoke fraudulent merchants or codes within 24 hours.',
-    trust3_title: 'Reliability score', trust3_desc: 'Each code receives a score based on user feedback. Codes with a low rating are automatically hidden.',
-    trust4_title: 'VAT number check', trust4_desc: 'For Italian merchants we verify the VAT number via the Business Register (CCIAA API). Zero ghost companies.',
-    trust5_title: 'GDPR compliance', trust5_desc: 'Data processing compliant with EU Regulation 2016/679 and Italian Privacy Code (D.Lgs. 196/2003).',
-    trust6_title: 'Italian jurisdiction', trust6_desc: 'Terms of Service and Privacy Policy drafted under Italian and European law. Registered office in Italy.',
+    trust_label: 'Transparency', trust_title: 'What you can<br/>count on',
+    trust1_title: 'Shared by members', trust1_desc: 'Codes come from members, not from the brands. We do not guarantee that a code works: check the brand\'s terms before using it.',
+    trust2_title: 'Referral bonuses disclosed', trust2_desc: 'Whoever posts an invite code may receive a bonus from the brand when you use it.',
+    trust3_title: 'Report a problem', trust3_desc: 'Found a broken, misleading or unlawful code? Report it through the notice procedure in the Terms of Service.',
+    trust4_title: 'No ads, no tracking', trust4_desc: 'No advertising, no analytics and no tracking cookies. We store only what your account needs.',
+    trust5_title: 'Data hosted in the EU', trust5_desc: 'Accounts are stored with Supabase in Frankfurt. The site is served by Netlify.',
+    trust6_title: 'Your data, your call', trust6_desc: 'Download your data from your account page, or ask us to delete your account at any time.',
     // cta & footer
     cta_h2: 'Start saving<br/><em>today, for free.</em>', cta_btn: 'Create your account →',
-    footer_tagline: 'The international community for earning referral rewards. Share invite codes, collect bonuses. Legally based in Italy.',
-    footer_platform: 'Platform', footer_verified: 'Verified Merchants', footer_new: 'New Codes',
-    footer_account: 'Account', footer_premium: 'Premium Plans', footer_mod: 'Become a moderator',
+    footer_tagline: 'The community for sharing referral and promo codes.',
+    footer_platform: 'Platform',
+    footer_account: 'Account',
     footer_legal_col: 'Legal', footer_tos: 'Terms of Service', footer_cookies: 'Cookie settings', footer_dpo: 'Contact',
     footer_report: 'Report an issue',
     footer_vat: '© 2026 InviteBro',
@@ -601,47 +548,39 @@ const T = {
 
   it: {
     page_title: 'InviteBro — Promo & Invite della Community',
-    nav_codes: 'Codici Promo', nav_invites: 'Inviti', nav_merchants: 'Merchant', nav_premium: 'Premium',
+    nav_codes: 'Codici Promo', nav_invites: 'Inviti', nav_merchants: 'Merchant',
     nav_login: 'Accedi', nav_signup: 'Registrati gratis', nav_logout: 'Esci', nav_explore: 'Esplora codici',
     hero_eyebrow: 'Community internazionale · Guadagna premi referral',
     hero_h1: 'Condividi i tuoi link.<br/>Guadagna <em>premi reali</em>.',
-    hero_sub: 'Condividi i tuoi codici referral personali su 840+ brand top. Ogni amico che si registra ti fa guadagnare bonus in contanti, crediti e vantaggi esclusivi — in automatico.',
+    hero_sub: 'Condividi i tuoi codici referral personali per i brand che usi. Quando un amico si registra con il tuo link, il brand può premiare entrambi.',
     hero_cta1: 'Inizia a guadagnare →', hero_cta2: 'Sfoglia i codici',
-    stat_codes: 'Codici attivi', stat_merchants: 'Merchant verificati', stat_members: 'Membri community',
+    stat_codes: 'Per iscriversi', stat_merchants: 'Pubblicità e tracker', stat_members: 'Hosting dei dati',
     cat_fashion: 'Moda & Abbigliamento', cat_mobility: 'Mobilità & Trasporti', cat_food: 'Food Delivery',
     copy: 'Copia', copied: 'Copiato!',
-    verified: '✓ Verificato', expires: 'Scade: 31/07/2026',
-    invite_bonus: '💰 Tu guadagni €5 · L\'amico guadagna €5', first_order: 'Primo ordine',
+    example: 'Esempio', promo_lbl: 'Codice promo', no_expiry: 'Nessuna scadenza',
+    invite_bonus: '💰 Bonus deciso dal brand', invite_link: 'Link invito',
     how_label: 'Come funziona',
     how_title: 'Condividi un link.<br/>Guarda i <em>premi arrivare</em>.',
     how_sub: 'Quattro passi dalla registrazione al tuo primo bonus referral.',
-    step1_title: 'Scegli un brand', step1_desc: 'Sfoglia 840+ merchant verificati dalla community. Filtra per categoria, bonus o tasso di successo.',
+    step1_title: 'Scegli un brand', step1_desc: 'Sfoglia i merchant per categoria e trova i codici condivisi dai membri.',
     step2_title: 'Condividi il tuo link', step2_desc: 'Pubblica il tuo codice referral ovunque — social, WhatsApp, email. Ci vogliono 30 secondi.',
-    step3_title: 'Un amico si registra', step3_desc: 'Quando qualcuno si registra tramite il tuo link, entrambi ricevete il bonus referral — in automatico.',
+    step3_title: 'Un amico si registra', step3_desc: 'Quando qualcuno si registra con il tuo link, sono le regole referral del brand a decidere i bonus.',
     step4_title: 'Incassa il premio', step4_desc: 'Bonus in contanti, crediti, mesi gratis — pagati direttamente dal brand. Nessun intermediario, nessuna commissione.',
     cats_label: 'Categorie', cats_title: 'Trova il codice<br/>per ogni esigenza',
     cat_travel: 'Viaggi', cat_fintech: 'Fintech', cat_gaming: 'Gaming', cat_tech: 'Tech',
     cat_energy: 'Energia', cat_health: 'Salute', cat_edu: 'Formazione', cat_home: 'Casa', cat_stream: 'Streaming',
     codes_word: 'codici',
-    premium_label: 'Piani & Prezzi',
-    premium_title: 'Massimizza<br/>la tua visibilità',
-    premium_sub: 'Con un account Premium i tuoi codici appaiono in cima ai risultati. Il Boost singolo funziona senza abbonamento.',
-    perk_vat: 'Prezzi IVA inclusa (22%)', perk_invoice: 'Fattura elettronica disponibile', perk_cancel: 'Disdici quando vuoi',
-    plan_free: 'Gratuito', plan_free_desc: 'Aggiungi codici, visibilità standard', plan_forever: 'per sempre',
-    plan_pro_desc: 'Visibilità prioritaria · Badge verificato', plan_mo: '/ mese IVA incl.',
-    plan_biz_desc: 'Dashboard merchant · Analytics',
-    boost_title: 'Boost singolo', boost_desc: 'Porta un codice in cima per 7 giorni · €1,99', boost_cta: 'Attiva',
-    trust_label: 'Governance della Community', trust_title: 'I merchant sono verificati<br/>da persone reali',
-    trust1_title: 'Votazione della community', trust1_desc: "Ogni nuovo merchant proposto viene valutato dai membri. Soglia minima di voti positivi per l'approvazione.",
-    trust2_title: 'Moderatori verificati', trust2_desc: 'Un team di moderatori controlla le segnalazioni e può revocare merchant o codici fraudolenti in 24 ore.',
-    trust3_title: 'Punteggio di affidabilità', trust3_desc: 'Ogni codice riceve un punteggio in base ai feedback degli utenti. I codici con basso rating vengono nascosti automaticamente.',
-    trust4_title: 'Controllo Partita IVA', trust4_desc: 'Per i merchant italiani verifichiamo la P.IVA tramite il Registro Imprese (API CCIAA). Zero aziende fantasma.',
-    trust5_title: 'Conformità GDPR', trust5_desc: 'Trattamento dati conforme al Regolamento UE 2016/679 e al Codice Privacy italiano (D.Lgs. 196/2003).',
-    trust6_title: 'Foro competente italiano', trust6_desc: 'Termini di Servizio e Privacy Policy redatti secondo la normativa italiana ed europea. Sede legale in Italia.',
+    trust_label: 'Trasparenza', trust_title: 'Su cosa puoi<br/>contare',
+    trust1_title: 'Condivisi dai membri', trust1_desc: 'I codici arrivano dai membri, non dai brand. Non garantiamo che un codice funzioni: controlla le condizioni del brand prima di usarlo.',
+    trust2_title: 'Bonus referral dichiarati', trust2_desc: 'Chi pubblica un codice invito può ricevere un bonus dal brand quando lo usi.',
+    trust3_title: 'Segnala un problema', trust3_desc: 'Hai trovato un codice non valido, ingannevole o illecito? Segnalalo con la procedura indicata nei Termini di Servizio.',
+    trust4_title: 'Niente pubblicità né tracciamento', trust4_desc: 'Nessuna pubblicità, nessuno strumento di analisi, nessun cookie di tracciamento. Conserviamo solo ciò che serve al tuo account.',
+    trust5_title: 'Dati ospitati nell\'UE', trust5_desc: 'Gli account sono conservati su Supabase a Francoforte. Il sito è servito da Netlify.',
+    trust6_title: 'I tuoi dati, la tua scelta', trust6_desc: 'Scarica i tuoi dati dalla pagina account o chiedici di eliminare l\'account in qualsiasi momento.',
     cta_h2: 'Inizia a risparmiare<br/><em>oggi, gratis.</em>', cta_btn: 'Crea il tuo account →',
-    footer_tagline: 'La community internazionale per guadagnare con i referral. Condividi link di invito, incassa i bonus. Sede legale in Italia.',
-    footer_platform: 'Piattaforma', footer_verified: 'Merchant verificati', footer_new: 'Nuovi codici',
-    footer_account: 'Account', footer_premium: 'Piani Premium', footer_mod: 'Diventa moderatore',
+    footer_tagline: 'La community per condividere codici referral e promo.',
+    footer_platform: 'Piattaforma',
+    footer_account: 'Account',
     footer_legal_col: 'Legale', footer_tos: 'Termini di Servizio', footer_cookies: 'Impostazioni cookie', footer_dpo: 'Contatti',
     footer_report: 'Segnala un problema',
     footer_vat: '© 2026 InviteBro',
@@ -649,47 +588,39 @@ const T = {
 
   ru: {
     page_title: 'InviteBro — Промокоды и инвайты сообщества',
-    nav_codes: 'Промокоды', nav_invites: 'Инвайты', nav_merchants: 'Магазины', nav_premium: 'Премиум',
+    nav_codes: 'Промокоды', nav_invites: 'Инвайты', nav_merchants: 'Магазины',
     nav_login: 'Войти', nav_signup: 'Регистрация', nav_logout: 'Выйти', nav_explore: 'Каталог',
     hero_eyebrow: 'Международное сообщество · Зарабатывайте на рефералах',
     hero_h1: 'Делитесь ссылками.<br/>Зарабатывайте <em>реальные бонусы</em>.',
-    hero_sub: 'Делитесь персональными реферальными кодами в 840+ топ-брендах. Каждый друг, который регистрируется по вашей ссылке, приносит вам деньги, кредиты и эксклюзивные бонусы — автоматически.',
+    hero_sub: 'Делитесь персональными реферальными кодами брендов, которыми пользуетесь. Когда друг регистрируется по вашей ссылке, бренд может наградить вас обоих.',
     hero_cta1: 'Начать зарабатывать →', hero_cta2: 'Смотреть коды',
-    stat_codes: 'Активных кодов', stat_merchants: 'Верифицированных магазинов', stat_members: 'Участников сообщества',
+    stat_codes: 'Стоимость регистрации', stat_merchants: 'Рекламы и трекеров', stat_members: 'Хранение данных',
     cat_fashion: 'Мода и одежда', cat_mobility: 'Транспорт', cat_food: 'Доставка еды',
     copy: 'Копировать', copied: 'Скопировано!',
-    verified: '✓ Проверено', expires: 'Действует до: 31.07.2026',
-    invite_bonus: '💰 Вы зарабатываете €5 · Друг зарабатывает €5', first_order: 'Первый заказ',
+    example: 'Пример', promo_lbl: 'Промокод', no_expiry: 'Без срока',
+    invite_bonus: '💰 Бонус определяет бренд', invite_link: 'Инвайт-ссылка',
     how_label: 'Как это работает',
     how_title: 'Поделитесь ссылкой.<br/>Смотрите, как <em>приходят бонусы</em>.',
     how_sub: 'Четыре шага от регистрации до первого реферального бонуса.',
-    step1_title: 'Выберите бренд', step1_desc: 'Просматривайте 840+ верифицированных магазинов. Фильтруйте по категории, размеру бонуса или рейтингу.',
+    step1_title: 'Выберите бренд', step1_desc: 'Просматривайте магазины по категориям и находите коды, которыми поделились участники.',
     step2_title: 'Поделитесь ссылкой', step2_desc: 'Опубликуйте свой реферальный код где угодно — соцсети, WhatsApp, email. Займёт 30 секунд.',
-    step3_title: 'Друг регистрируется', step3_desc: 'Когда кто-то регистрируется по вашей ссылке, вы оба получаете реферальный бонус — автоматически.',
+    step3_title: 'Друг регистрируется', step3_desc: 'Когда кто-то регистрируется по вашей ссылке, бонусы определяет реферальная программа бренда.',
     step4_title: 'Получите награду', step4_desc: 'Деньги на счёт, кредиты, бесплатные месяцы — выплачиваются напрямую брендом. Без посредников и комиссий.',
     cats_label: 'Категории', cats_title: 'Найдите код<br/>для любых нужд',
     cat_travel: 'Путешествия', cat_fintech: 'Финтех', cat_gaming: 'Игры', cat_tech: 'Технологии',
     cat_energy: 'Энергетика', cat_health: 'Здоровье', cat_edu: 'Образование', cat_home: 'Дом', cat_stream: 'Стриминг',
     codes_word: 'кодов',
-    premium_label: 'Планы и цены',
-    premium_title: 'Максимальная<br/>видимость',
-    premium_sub: 'Аккаунты Premium выводят ваши коды в топ результатов. Разовый буст работает без подписки.',
-    perk_vat: 'Цены включают НДС (22%)', perk_invoice: 'Электронный счёт-фактура', perk_cancel: 'Отмена в любое время',
-    plan_free: 'Бесплатно', plan_free_desc: 'Добавляйте коды, стандартная видимость', plan_forever: 'навсегда',
-    plan_pro_desc: 'Приоритетная видимость · Значок верификации', plan_mo: '/ мес. с НДС',
-    plan_biz_desc: 'Панель магазина · Аналитика',
-    boost_title: 'Разовый буст', boost_desc: 'Закрепите код вверху на 7 дней · €1,99', boost_cta: 'Активировать',
-    trust_label: 'Управление сообществом', trust_title: 'Магазины проверяются<br/>реальными людьми',
-    trust1_title: 'Голосование сообщества', trust1_desc: 'Каждый предложенный магазин проверяется участниками. Для одобрения требуется минимальный порог положительных голосов.',
-    trust2_title: 'Верифицированные модераторы', trust2_desc: 'Команда модераторов рассматривает жалобы и может отозвать мошеннические магазины или коды в течение 24 часов.',
-    trust3_title: 'Рейтинг надёжности', trust3_desc: 'Каждый код получает оценку на основе отзывов пользователей. Коды с низким рейтингом скрываются автоматически.',
-    trust4_title: 'Проверка номера НДС', trust4_desc: 'Для итальянских магазинов мы проверяем номер НДС через Торговый реестр (API CCIAA). Никаких фиктивных компаний.',
-    trust5_title: 'Соответствие GDPR', trust5_desc: 'Обработка данных соответствует Регламенту ЕС 2016/679 и итальянскому Кодексу о конфиденциальности.',
-    trust6_title: 'Итальянская юрисдикция', trust6_desc: 'Условия использования и Политика конфиденциальности составлены по итальянскому и европейскому праву. Юридический адрес в Италии.',
+    trust_label: 'Прозрачность', trust_title: 'На что можно<br/>рассчитывать',
+    trust1_title: 'Коды от участников', trust1_desc: 'Коды публикуют участники, а не бренды. Мы не гарантируем, что код сработает: проверьте условия бренда перед использованием.',
+    trust2_title: 'Реферальные бонусы раскрыты', trust2_desc: 'Тот, кто публикует инвайт-код, может получить бонус от бренда, когда вы им воспользуетесь.',
+    trust3_title: 'Сообщить о проблеме', trust3_desc: 'Нашли нерабочий, вводящий в заблуждение или незаконный код? Сообщите через процедуру, описанную в Условиях использования.',
+    trust4_title: 'Без рекламы и слежки', trust4_desc: 'Никакой рекламы, аналитики и отслеживающих cookie. Мы храним только то, что нужно для вашего аккаунта.',
+    trust5_title: 'Данные хранятся в ЕС', trust5_desc: 'Аккаунты хранятся в Supabase во Франкфурте. Сайт обслуживает Netlify.',
+    trust6_title: 'Ваши данные — ваш выбор', trust6_desc: 'Скачайте свои данные на странице аккаунта или попросите удалить аккаунт в любой момент.',
     cta_h2: 'Начните экономить<br/><em>сегодня, бесплатно.</em>', cta_btn: 'Создать аккаунт →',
-    footer_tagline: 'Международное сообщество для заработка на рефералах. Делитесь инвайтами, собирайте бонусы. Зарегистрировано в Италии.',
-    footer_platform: 'Платформа', footer_verified: 'Верифицированные магазины', footer_new: 'Новые коды',
-    footer_account: 'Аккаунт', footer_premium: 'Планы Premium', footer_mod: 'Стать модератором',
+    footer_tagline: 'Сообщество для обмена реферальными кодами и промокодами.',
+    footer_platform: 'Платформа',
+    footer_account: 'Аккаунт',
     footer_legal_col: 'Юридическое', footer_tos: 'Условия использования', footer_cookies: 'Настройки cookie', footer_dpo: 'Контакты',
     footer_report: 'Сообщить о проблеме',
     footer_vat: '© 2026 InviteBro',
@@ -701,7 +632,7 @@ const T = {
 // ════════════════════════════════════════════════════════
 const HTML_KEYS = new Set([
   'hero_h1','how_title','cats_title',
-  'premium_title','trust_title','cta_h2','footer_vat'
+  'trust_title','cta_h2','footer_vat'
 ]);
 
 // ════════════════════════════════════════════════════════

@@ -63,7 +63,7 @@
     .mh-desc{font-size:14px;color:#8a8278;max-width:540px;line-height:1.7;margin-bottom:18px}
     .mh-website{display:inline-flex;align-items:center;gap:6px;color:#6a6258;font-size:13px;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:6px 14px;transition:all .2s}
     .mh-website:hover{border-color:rgba(255,255,255,.22);color:var(--paper)}
-    .mh-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden;min-width:220px}
+    .mh-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden;min-width:220px}
     .mh-stat{background:rgba(255,255,255,.03);padding:18px 16px;text-align:center}
     .mh-stat-val{font-family:var(--font-display);font-size:26px;font-weight:700;line-height:1;margin-bottom:4px}
     .rust{color:var(--rust)} .gold{color:var(--gold)} .sage{color:#6ee79a}
@@ -266,7 +266,7 @@
     @media(max-width:900px){
       nav,.merchant-header,.switcher-inner,.page-body{padding-left:20px;padding-right:20px}
       .mh-inner{grid-template-columns:1fr;gap:24px}
-      .mh-stats{grid-template-columns:repeat(3,1fr)}
+      .mh-stats{grid-template-columns:repeat(2,1fr)}
       .promo-grid,.invite-grid{grid-template-columns:1fr}
       .sw-tab{padding:10px 18px;font-size:14px}
     }
@@ -324,7 +324,6 @@
     <div class="mh-stats">
       <div class="mh-stat"><div class="mh-stat-val rust" id="s-total">—</div><div class="mh-stat-key" data-i18n="s_total"></div></div>
       <div class="mh-stat"><div class="mh-stat-val gold" id="s-invites">—</div><div class="mh-stat-key" data-i18n="s_invites"></div></div>
-      <div class="mh-stat"><div class="mh-stat-val sage" id="s-rate">—</div><div class="mh-stat-key" data-i18n="s_rate"></div></div>
     </div>
   </div>
 </div>
@@ -489,11 +488,11 @@ const LANGS = {
   en:{
     nav_login:'Log in', nav_signup:'Sign up free', nav_logout:'Log out',
     bc_explore:'Explore', back_lbl:'All merchants',
-    badge_v:'Verified', badge_f:'Featured',
-    s_total:'Total codes', s_invites:'Invite codes', s_rate:'Success rate',
+    badge_f:'Featured',
+    s_total:'Total codes', s_invites:'Invite codes',
     sw_promo:'Promo Codes', sw_invite:'Invite Codes',
     add_code:'Share your code',
-    tab_all:'All', tab_popular:'Popular', tab_newest:'Newest', tab_verified:'Verified only',
+    tab_all:'All', tab_popular:'Popular', tab_newest:'Newest',
     copy:'Copy', copied:'Copied!',
     bonus_you:'Bonus for you:', bonus_them:'Also for inviter:',
     open_link:'Open link', no_link:'No link',
@@ -506,12 +505,12 @@ const LANGS = {
     modal_countries:'Select your country',
     modal_note_ph:'Optional note — e.g. "first order only", "valid for new accounts"…',
     modal_cancel:'Cancel', modal_submit:'Submit',
-    modal_ok_title:'Thank you!', modal_ok_sub:'Your feedback helps the whole community.',
+    modal_ok_title:'Thank you!', modal_ok_sub:'Votes are not saved yet: yours is counted only in this browser tab.',
     load_more:'Load more invite codes',
     toast_copy:'Code copied to clipboard!',
     invite_count:n=>`${n} invite codes`,
     expiry:'Expires', uses:'uses',
-    verified:'Verified',
+    no_promos:'No promo codes yet.', no_invites:'No invite codes yet. Be the first to share one.',
     share_type_promo:'Promo Code', share_type_invite:'Invite Code / Link',
     share_code_label:'Your code', share_code_ph:'e.g. MYCODE20',
     share_link_label:'Invite link (optional)', share_link_ph:'https://…',
@@ -519,17 +518,17 @@ const LANGS = {
     share_note_label:'Note (optional)', share_note_ph:'e.g. first order only, new accounts…',
     share_code_err:'Please enter your code.',
     share_submit:'Share code',
-    share_ok_title:'Code shared!', share_ok_sub:'Your code is now visible to the community. Thank you!',
+    share_ok_title:'Code added', share_ok_sub:'Codes are not saved yet: yours is shown only in this browser tab and disappears when you reload. Other members cannot see it.',
     share_modal_title:'Share a code for',
   },
   it:{
     nav_login:'Accedi', nav_signup:'Registrati gratis', nav_logout:'Esci',
     bc_explore:'Esplora', back_lbl:'Tutti i merchant',
-    badge_v:'Verificato', badge_f:'In evidenza',
-    s_total:'Codici totali', s_invites:'Codici invito', s_rate:'Tasso successo',
+    badge_f:'In evidenza',
+    s_total:'Codici totali', s_invites:'Codici invito',
     sw_promo:'Codici Promo', sw_invite:'Codici Invito',
     add_code:'Condividi il tuo codice',
-    tab_all:'Tutti', tab_popular:'Popolari', tab_newest:'Recenti', tab_verified:'Solo verificati',
+    tab_all:'Tutti', tab_popular:'Popolari', tab_newest:'Recenti',
     copy:'Copia', copied:'Copiato!',
     bonus_you:'Bonus per te:', bonus_them:'Anche per chi invita:',
     open_link:'Apri link', no_link:'Nessun link',
@@ -542,12 +541,12 @@ const LANGS = {
     modal_countries:'Seleziona il tuo paese',
     modal_note_ph:'Nota opzionale — es. "solo primo ordine", "valido per nuovi account"…',
     modal_cancel:'Annulla', modal_submit:'Invia',
-    modal_ok_title:'Grazie!', modal_ok_sub:'Il tuo feedback aiuta tutta la community.',
+    modal_ok_title:'Grazie!', modal_ok_sub:'I voti non vengono ancora salvati: il tuo vale solo in questa scheda del browser.',
     load_more:'Carica altri inviti',
     toast_copy:'Codice copiato!',
     invite_count:n=>`${n} codici invito`,
     expiry:'Scade', uses:'usi',
-    verified:'Verificato',
+    no_promos:'Ancora nessun codice promo.', no_invites:'Ancora nessun codice invito. Condividi il primo.',
     share_type_promo:'Codice Promo', share_type_invite:'Codice Invito / Link',
     share_code_label:'Il tuo codice', share_code_ph:'es. MIOCODICE20',
     share_link_label:'Link di invito (opzionale)', share_link_ph:'https://…',
@@ -555,17 +554,17 @@ const LANGS = {
     share_note_label:'Nota (opzionale)', share_note_ph:'es. solo primo ordine, solo nuovi account…',
     share_code_err:'Inserisci il tuo codice.',
     share_submit:'Condividi codice',
-    share_ok_title:'Codice condiviso!', share_ok_sub:'Il tuo codice è ora visibile alla community. Grazie!',
+    share_ok_title:'Codice aggiunto', share_ok_sub:'I codici non vengono ancora salvati: il tuo appare solo in questa scheda del browser e sparisce ricaricando la pagina. Gli altri membri non lo vedono.',
     share_modal_title:'Condividi un codice per',
   },
   ru:{
     nav_login:'Войти', nav_signup:'Регистрация', nav_logout:'Выйти',
     bc_explore:'Магазины', back_lbl:'Все магазины',
-    badge_v:'Проверено', badge_f:'Рекомендуем',
-    s_total:'Всего кодов', s_invites:'Инвайтов', s_rate:'Успешность',
+    badge_f:'Рекомендуем',
+    s_total:'Всего кодов', s_invites:'Инвайтов',
     sw_promo:'Промокоды', sw_invite:'Инвайт-коды',
     add_code:'Добавить код',
-    tab_all:'Все', tab_popular:'Популярные', tab_newest:'Новые', tab_verified:'Только проверенные',
+    tab_all:'Все', tab_popular:'Популярные', tab_newest:'Новые',
     copy:'Копировать', copied:'Скопировано!',
     bonus_you:'Бонус вам:', bonus_them:'Также пригласившему:',
     open_link:'Открыть ссылку', no_link:'Нет ссылки',
@@ -578,12 +577,12 @@ const LANGS = {
     modal_countries:'Выберите страну',
     modal_note_ph:'Необязательная заметка — например, "только для первого заказа"…',
     modal_cancel:'Отмена', modal_submit:'Отправить',
-    modal_ok_title:'Спасибо!', modal_ok_sub:'Ваш отзыв помогает всему сообществу.',
+    modal_ok_title:'Спасибо!', modal_ok_sub:'Голоса пока не сохраняются: ваш учитывается только в этой вкладке браузера.',
     load_more:'Загрузить ещё инвайты',
     toast_copy:'Код скопирован!',
     invite_count:n=>`${n} инвайт-кодов`,
     expiry:'Истекает', uses:'использований',
-    verified:'Проверено',
+    no_promos:'Промокодов пока нет.', no_invites:'Инвайт-кодов пока нет. Поделитесь первым.',
     share_type_promo:'Промокод', share_type_invite:'Инвайт-код / ссылка',
     share_code_label:'Ваш код', share_code_ph:'напр. МОЙКОД20',
     share_link_label:'Инвайт-ссылка (опционально)', share_link_ph:'https://…',
@@ -591,7 +590,7 @@ const LANGS = {
     share_note_label:'Заметка (опционально)', share_note_ph:'напр. только первый заказ…',
     share_code_err:'Пожалуйста, введите ваш код.',
     share_submit:'Поделиться кодом',
-    share_ok_title:'Код опубликован!', share_ok_sub:'Ваш код теперь виден сообществу. Спасибо!',
+    share_ok_title:'Код добавлен', share_ok_sub:'Коды пока не сохраняются: ваш виден только в этой вкладке браузера и исчезнет после перезагрузки. Другие участники его не видят.',
     share_modal_title:'Поделиться кодом для',
   }
 };
@@ -599,92 +598,27 @@ const LANGS = {
 /* ══════════════════════════════════════════════
    MERCHANT DATA
 ══════════════════════════════════════════════ */
-const MERCHANTS = {
-  ...EU_MERCHANT_DETAIL,
-  zalando:{name:'Zalando',emoji:'🛒',cat:'fashion',verified:true,featured:true,
-    desc:"Europe's largest online fashion platform. 7,000+ brands, free returns on every order.",
-    website:'zalando.com',totalCodes:50,inviteCodes:38,success:91},
-  uber:{name:'Uber',emoji:'🚗',cat:'mobility',verified:true,featured:true,
-    desc:'Rides, food delivery and parcels. 70+ countries. Invite friends for mutual bonuses.',
-    website:'uber.com',totalCodes:96,inviteCodes:92,success:94},
-  revolut:{name:'Revolut',emoji:'💳',cat:'fintech',verified:true,featured:false,
-    desc:'Global spending account. Multi-currency, instant transfers, crypto, no hidden fees.',
-    website:'revolut.com',totalCodes:74,inviteCodes:71,success:96},
-  deliveroo:{name:'Deliveroo',emoji:'🍕',cat:'food',verified:true,featured:false,
-    desc:'Food delivery from local restaurants and chains. Fast, live tracking, exclusive deals.',
-    website:'deliveroo.com',totalCodes:62,inviteCodes:54,success:88},
-  booking:{name:'Booking.com',emoji:'🏨',cat:'travel',verified:true,featured:false,
-    desc:'Hotels, apartments and villas worldwide. Best prices, free cancellation on most stays.',
-    website:'booking.com',totalCodes:31,inviteCodes:22,success:82},
-};
+const MERCHANTS = Object.fromEntries(EU_MERCHANTS.map(m=>[m.id,m]));
 
-const PROMO_CODES = {
-  ...EU_PROMO_CODES,
-  zalando:[
-    {code:'ZALA20IT',disc:'−20%',desc:'20% off your first fashion order. Valid on full-price items.',verified:true,top:true,expiring:false,expires:'31 Jul 2026',uses:3420},
-    {code:'ZALASALE10',disc:'−10%',desc:'Extra 10% on already discounted items during the seasonal sale.',verified:true,top:false,expiring:false,expires:'30 Jun 2026',uses:1890},
-    {code:'ZALA5SHOE',disc:'−€5',desc:'€5 off any shoe purchase over €60.',verified:false,top:false,expiring:true,expires:'15 Jun 2026',uses:640},
-  ],
-  uber:[
-    {code:'UBERFIRST5',disc:'€5 off',desc:'€5 off your first ride. New accounts only.',verified:true,top:true,expiring:false,expires:'No expiry',uses:5610},
-    {code:'UBEREATS3',disc:'€3 off',desc:'€3 off your first Uber Eats order over €15.',verified:true,top:false,expiring:false,expires:'31 Dec 2026',uses:2200},
-  ],
-  revolut:[
-    {code:'REVPREMIUM',disc:'3 mo free',desc:'3 months of Revolut Premium free when you top up €10 in the first 30 days.',verified:true,top:true,expiring:false,expires:'No expiry',uses:980},
-  ],
-  deliveroo:[
-    {code:'DELIV3FREE',disc:'−€3',desc:'€3 off your first delivery. Minimum spend €15.',verified:true,top:true,expiring:true,expires:'15 Jun 2026',uses:5610},
-    {code:'DELIVFREE3',disc:'Free delivery',desc:'Free delivery on your next 3 orders with a Plus trial.',verified:true,top:false,expiring:false,expires:'30 Sep 2026',uses:1340},
-  ],
-  booking:[
-    {code:'BOOK15OFF',disc:'−15%',desc:'15% off hotels booked 7+ days in advance. Selected properties.',verified:true,top:true,expiring:false,expires:'31 Aug 2026',uses:4300},
-    {code:'BOOKGENIUSNEW',disc:'Genius 10%',desc:'Extra 10% off for new Genius members on first booking.',verified:false,top:false,expiring:false,expires:'No expiry',uses:880},
-  ],
-};
+const PROMO_CODES = {...EU_PROMO_CODES};
 
-const INVITE_CODES = {
-  ...EU_INVITE_CODES,
-  zalando:[
-    {id:'z1',user:'marco_r',av:'🧑',premium:true,top:true,date:'2 days ago',code:'MARCO-ZAL9',link:'https://zalando.com/invite/marco',bonus:'€10 credit',alsoBonus:'€5 credit',votes:{ok:48,bad:3}},
-    {id:'z2',user:'sofia_m',av:'👩',premium:false,top:false,date:'5 days ago',code:'SOFIA-ZALA',link:null,bonus:'€10 credit',alsoBonus:'€5 credit',votes:{ok:31,bad:1}},
-    {id:'z3',user:'luca_b88',av:'🧔',premium:false,top:false,date:'1 week ago',code:'LUCA-ZALAMODE',link:'https://zalando.com/invite/luca',bonus:'€10 credit',alsoBonus:'€5 credit',votes:{ok:22,bad:4}},
-    {id:'z4',user:'elena_k',av:'👩‍🦰',premium:true,top:false,date:'2 weeks ago',code:'ELENA-ZAL',link:'https://zalando.com/invite/elena',bonus:'€10 credit',alsoBonus:'€5 credit',votes:{ok:17,bad:2}},
-    {id:'z5',user:'alex_v99',av:'🧑‍💼',premium:false,top:false,date:'3 weeks ago',code:'ALEXZALA99',link:null,bonus:'€10 credit',alsoBonus:'€5 credit',votes:{ok:9,bad:6}},
-    {id:'z6',user:'giulia_r',av:'👱‍♀️',premium:false,top:false,date:'1 month ago',code:'GIULIA-MODE',link:'https://zalando.com/invite/g',bonus:'€10 credit',alsoBonus:'€5 credit',votes:{ok:5,bad:8}},
-  ],
-  uber:[
-    {id:'u1',user:'tom_k',av:'🧑',premium:true,top:true,date:'1 day ago',code:'UBER-TOM5',link:'https://uber.com/invite/tom5',bonus:'€5 ride credit',alsoBonus:'€2 credit',votes:{ok:92,bad:4}},
-    {id:'u2',user:'anna_s',av:'👩',premium:false,top:false,date:'3 days ago',code:'ANNA-UBER',link:'https://uber.com/invite/anna',bonus:'€5 ride credit',alsoBonus:'€2 credit',votes:{ok:61,bad:2}},
-    {id:'u3',user:'max_dm',av:'🧔',premium:true,top:false,date:'1 week ago',code:'MAXUBER99',link:null,bonus:'€5 ride credit',alsoBonus:'€2 credit',votes:{ok:44,bad:5}},
-  ],
-  revolut:[
-    {id:'r1',user:'nina_p',av:'👩‍🦱',premium:true,top:true,date:'1 day ago',code:'NINA-REV5',link:'https://revolut.com/referral/nina',bonus:'Premium 3 months',alsoBonus:'€10 bonus',votes:{ok:118,bad:2}},
-    {id:'r2',user:'davide_c',av:'🧑‍🦱',premium:false,top:false,date:'4 days ago',code:'DAVIDE-REV',link:'https://revolut.com/referral/davide',bonus:'Premium 3 months',alsoBonus:'€10 bonus',votes:{ok:74,bad:3}},
-    {id:'r3',user:'sara_m',av:'👩',premium:false,top:false,date:'2 weeks ago',code:'SARAREVOLT',link:null,bonus:'Premium 3 months',alsoBonus:'€10 bonus',votes:{ok:38,bad:4}},
-  ],
-  deliveroo:[
-    {id:'d1',user:'chris_l',av:'🧑',premium:false,top:true,date:'6 hours ago',code:'CHRIS-DEL',link:'https://deliveroo.com/invite/chris',bonus:'Free delivery 3x',alsoBonus:'£5 credit',votes:{ok:29,bad:1}},
-    {id:'d2',user:'mia_b',av:'👩',premium:true,top:false,date:'2 days ago',code:'MIA-ROOOO',link:'https://deliveroo.com/invite/mia',bonus:'Free delivery 3x',alsoBonus:'£5 credit',votes:{ok:21,bad:2}},
-  ],
-  booking:[
-    {id:'b1',user:'peter_v',av:'🧑‍💻',premium:false,top:true,date:'3 days ago',code:'PETER-BOOK',link:'https://booking.com/invite/peter',bonus:'Genius status',alsoBonus:'Commission credit',votes:{ok:15,bad:3}},
-  ],
-};
+const INVITE_CODES = {...EU_INVITE_CODES};
 
 const COUNTRIES = ['🇮🇹 Italy','🇩🇪 Germany','🇫🇷 France','🇬🇧 UK','🇪🇸 Spain','🇺🇸 USA','🇵🇱 Poland','🇳🇱 Netherlands','🇧🇪 Belgium','🇦🇹 Austria','🇷🇺 Russia','🇺🇦 Ukraine'];
 
 /* ══════════════════════════════════════════════
    STATE
 ══════════════════════════════════════════════ */
-const MID = new URLSearchParams(location.search).get('id') || 'zalando';
-const M   = MERCHANTS[MID] || MERCHANTS.zalando;
-const PC  = PROMO_CODES[MID] || [];
-const IC  = INVITE_CODES[MID] || [];
+const MID = new URLSearchParams(location.search).get('id') || 'itabus';
+if(!MERCHANTS[MID]) location.replace('explore.html');
+const M   = MERCHANTS[MID] || MERCHANTS.itabus;
+const PC  = PROMO_CODES[MID] = [...(PROMO_CODES[MID] || [])];
+const IC  = INVITE_CODES[MID] = [...(INVITE_CODES[MID] || [])];
 
 let S = {
   lang:   detectLang(),
   panel:  'invite',   // 'promo' | 'invite'
-  sort:   'popular',  // 'all' | 'popular' | 'newest' | 'verified'
+  sort:   'popular',  // 'all' | 'popular' | 'newest'
   votes:  {},         // {id: 'ok'|'bad'}
   shown:  4,
 };
@@ -726,12 +660,10 @@ function renderHeader(){
   document.getElementById('mh-desc').textContent=M.desc;
   document.getElementById('mh-site').href='https://'+M.website;
   document.getElementById('mh-site-txt').textContent=M.website;
-  document.getElementById('s-total').textContent=M.totalCodes;
-  document.getElementById('s-invites').textContent=M.inviteCodes;
-  document.getElementById('s-rate').textContent=M.success+'%';
+  document.getElementById('s-total').textContent=PC.length+IC.length;
+  document.getElementById('s-invites').textContent=IC.length;
   const bw=document.getElementById('mh-badges');
   bw.innerHTML='';
-  if(M.verified) bw.innerHTML+=`<span class="badge badge-v">✓ ${t('badge_v')}</span>`;
   if(M.featured) bw.innerHTML+=`<span class="badge badge-f">⭐ ${t('badge_f')}</span>`;
 }
 
@@ -762,7 +694,7 @@ function renderSwitcher(){
 function renderPromos(){
   const g=document.getElementById('promo-grid');
   g.innerHTML='';
-  if(!PC.length){g.innerHTML=`<p style="color:var(--muted);padding:16px 0;font-size:14px">No promo codes yet.</p>`;return;}
+  if(!PC.length){g.innerHTML=`<p style="color:var(--muted);padding:16px 0;font-size:14px">${t('no_promos')}</p>`;return;}
   PC.forEach((p,i)=>{
     const c=document.createElement('div');
     c.className='promo-card'+(p.top?' top-pick':'');
@@ -772,7 +704,6 @@ function renderPromos(){
         <span class="promo-disc">${p.disc}</span>
         <span class="pbadges">
           ${p.top?`<span class="pbadge pbadge-top">★ Top pick</span>`:''}
-          ${p.verified?`<span class="pbadge pbadge-v">✓ ${t('verified')}</span>`:''}
           ${p.expiring?`<span class="pbadge pbadge-exp">⏳ Expiring</span>`:''}
         </span>
       </div>
@@ -782,7 +713,7 @@ function renderPromos(){
         <button class="copy-btn" onclick="doCopy(this,'${p.code}')">${t('copy')}</button>
       </div>
       <div class="promo-meta">
-        <span>↗ ${p.uses.toLocaleString()} ${t('uses')}</span>
+        ${p.uses!=null?`<span>↗ ${p.uses.toLocaleString()} ${t('uses')}</span>`:''}
         <span class="${p.expiring?'expiring-soon':''}">📅 ${t('expiry')}: ${p.expires}</span>
       </div>`;
     g.appendChild(c);
@@ -793,7 +724,7 @@ function renderPromos(){
    INVITE TOOLBAR
 ══════════════════════════════════════════════ */
 function renderInviteToolbar(){
-  const tabs=['all','popular','newest','verified'];
+  const tabs=['all','popular','newest'];
   const wrap=document.getElementById('inv-sort');
   wrap.innerHTML='';
   tabs.forEach(tab=>{
@@ -814,8 +745,6 @@ function getInvites(){
   let d=[...IC];
   if(S.sort==='popular') d.sort((a,b)=>b.votes.ok-a.votes.ok);
   else if(S.sort==='newest') d.reverse();
-  else if(S.sort==='verified') d=d.filter(c=>{const tot=c.votes.ok+c.votes.bad;return tot>0&&c.votes.ok/tot>=.75;});
-  d.sort((a,b)=>b.premium-a.premium);
   return d;
 }
 function renderInviteGrid(){
@@ -825,11 +754,12 @@ function renderInviteGrid(){
   const lmw=document.getElementById('load-more-wrap');
   lmw.style.display=S.shown>=all.length?'none':'block';
   g.innerHTML='';
+  if(!all.length){ g.innerHTML=`<p style="color:var(--muted);padding:16px 0;font-size:14px">${t('no_invites')}</p>`; return; }
   shown.forEach((inv,i)=>{ g.appendChild(buildInviteCard(inv,i)); });
 }
 function buildInviteCard(inv,i){
   const el=document.createElement('div');
-  el.className='invite-card'+(inv.premium?' premium':'');
+  el.className='invite-card';
   el.style.animationDelay=(i*.05)+'s';
   const mv=S.votes[inv.id]||null;
   const okN=inv.votes.ok+(mv==='ok'?1:0);
@@ -846,7 +776,6 @@ function buildInviteCard(inv,i){
         <div class="ic-date">${inv.date}</div>
       </div>
       <div class="ic-badges">
-        ${inv.premium?`<span class="ub ub-pro">⭐ Pro</span>`:''}
         ${inv.top?`<span class="ub ub-top">🔥 Top</span>`:''}
       </div>
     </div>
@@ -888,14 +817,14 @@ const AUTH_GATE_CONTENT = {
     ru: { icon:'🏷️', title:'Зарегистрируйтесь, чтобы копировать коды', sub:'Бесплатные участники могут копировать все промокоды и инвайт-ссылки сообщества. Займёт 30 секунд.', cta:'Регистрация →' },
   },
   validate: {
-    en: { icon:'✅', title:'Sign up to validate codes', sub:'Help the community by confirming whether codes work. Your votes improve reliability scores for everyone.', cta:'Sign up free →' },
-    it: { icon:'✅', title:'Registrati per verificare i codici', sub:'Aiuta la community confermando se i codici funzionano. I tuoi voti migliorano i punteggi di affidabilità per tutti.', cta:'Registrati gratis →' },
-    ru: { icon:'✅', title:'Зарегистрируйтесь, чтобы подтверждать коды', sub:'Помогите сообществу, подтверждая работоспособность кодов. Ваши голоса улучшают рейтинги надёжности.', cta:'Регистрация →' },
+    en: { icon:'✅', title:'Sign up to validate codes', sub:'Help the community by confirming whether codes work.', cta:'Sign up free →' },
+    it: { icon:'✅', title:'Registrati per verificare i codici', sub:'Aiuta la community confermando se i codici funzionano.', cta:'Registrati gratis →' },
+    ru: { icon:'✅', title:'Зарегистрируйтесь, чтобы подтверждать коды', sub:'Помогите сообществу, подтверждая работоспособность кодов.', cta:'Регистрация →' },
   },
   add: {
-    en: { icon:'📤', title:'Sign up to share your code', sub:'Add your invite links and promo codes. Premium members get priority visibility at the top of results.', cta:'Sign up free →' },
-    it: { icon:'📤', title:'Registrati per condividere il tuo codice', sub:'Aggiungi i tuoi link invito e codici promo. I Premium ottengono visibilità prioritaria in cima ai risultati.', cta:'Registrati gratis →' },
-    ru: { icon:'📤', title:'Зарегистрируйтесь, чтобы поделиться кодом', sub:'Добавляйте инвайт-ссылки и промокоды. Участники Premium получают приоритетное место в результатах.', cta:'Регистрация →' },
+    en: { icon:'📤', title:'Sign up to share your code', sub:'Add your invite links and promo codes.', cta:'Sign up free →' },
+    it: { icon:'📤', title:'Registrati per condividere il tuo codice', sub:'Aggiungi i tuoi link invito e codici promo.', cta:'Registrati gratis →' },
+    ru: { icon:'📤', title:'Зарегистрируйтесь, чтобы поделиться кодом', sub:'Добавляйте инвайт-ссылки и промокоды.', cta:'Регистрация →' },
   },
 };
 const AUTH_GATE_DISMISS = { en:'Continue browsing without an account', it:'Continua a sfogliare senza account', ru:'Продолжить без аккаунта' };
@@ -1041,7 +970,7 @@ function submitShareCode(){
   if(capturedType==='promo'){
     PC.unshift({
       code, disc:bonus||'—', desc:note,
-      verified:false, top:false, expiring:false,
+      top:false, expiring:false,
       expires:'No expiry', uses:0
     });
   } else {
@@ -1050,7 +979,7 @@ function submitShareCode(){
       id:'user_'+Date.now(),
       user:userName,
       av:user?.name?user.name.charAt(0):'😊',
-      premium:false, top:false,
+      top:false,
       date:'Just now',
       code, link:link||null,
       bonus, alsoBonus:'',

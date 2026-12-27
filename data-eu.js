@@ -1,90 +1,71 @@
 /**
- * data-eu.js — InviteBro European database
+ * data-eu.js — InviteBro European catalogue
  * ─────────────────────────────────────────
- * Separate data layer for InviteBro.it (EU market).
- * Add new European merchants and codes here.
- * When a real backend is added, replace these arrays
- * with API fetch calls — all pages update automatically.
+ * Single source for explore.html and merchant.html.
+ * Only real data goes here: no invented codes, users, votes or statistics.
+ * Counts shown on the pages are computed from the code lists below.
+ * When a real backend is added, replace these objects with API fetch calls.
  */
 
 /* ══════════════════════════════════════════════
-   MERCHANT LIST  (used by explore.html)
+   MERCHANTS  (catalogue: brands where members can share codes)
 ══════════════════════════════════════════════ */
 const EU_MERCHANTS = [
-  {
-    id: 'itabus',
-    name: 'Itabus',
-    emoji: '🚌',
-    cat: 'travel',
-    featured: true,
-    verified: true,
-    isNew: false,
-    desc: 'Italian intercity bus operator. Fast, comfortable and affordable coach travel between Italy\'s major cities. Book online in minutes.',
-    codes: 1,
-    invites: 0,
-    success: 97,
-    bestCode: 'PRENOTA15',
-    bestDisc: '−15%',
-  },
-  // ── ADD MORE EU MERCHANTS BELOW ──────────────
-  // {
-  //   id: 'trenitalia',
-  //   name: 'Trenitalia',
-  //   emoji: '🚄',
-  //   cat: 'travel',
-  //   featured: false,
-  //   verified: true,
-  //   isNew: false,
-  //   desc: "Italy's national rail operator. Frecciarossa high-speed and regional trains across Italy.",
-  //   codes: 3, invites: 5, success: 88,
-  //   bestCode: 'TRENI10', bestDisc: '−10%',
-  // },
+  { id:'itabus', name:'Itabus', emoji:'🚌', cat:'travel', featured:true, website:'itabus.com',
+    desc:"Italian intercity bus operator. Coach travel between Italy's main cities, booked online." },
+  { id:'zalando', name:'Zalando', emoji:'🛒', cat:'fashion', website:'zalando.com',
+    desc:'Online fashion platform. Clothing, shoes and accessories.' },
+  { id:'deliveroo', name:'Deliveroo', emoji:'🍕', cat:'food', website:'deliveroo.com',
+    desc:'Food delivery from local restaurants and chains.' },
+  { id:'uber', name:'Uber', emoji:'🚗', cat:'mobility', website:'uber.com',
+    desc:'Rides, food delivery and parcels in one app.' },
+  { id:'revolut', name:'Revolut', emoji:'💳', cat:'fintech', website:'revolut.com',
+    desc:'Spending account with multi-currency support and instant transfers.' },
+  { id:'booking', name:'Booking.com', emoji:'🏨', cat:'travel', website:'booking.com',
+    desc:'Hotels, apartments and villas worldwide.' },
+  { id:'dazn', name:'DAZN', emoji:'🎬', cat:'streaming', website:'dazn.com',
+    desc:'Live and on-demand sports streaming.' },
+  { id:'satispay', name:'Satispay', emoji:'💰', cat:'fintech', website:'satispay.com',
+    desc:'Italian mobile payment app. Pay in stores and send money to friends.' },
+  { id:'steam', name:'Steam', emoji:'🎮', cat:'gaming', website:'store.steampowered.com',
+    desc:'PC gaming platform. Buy and play games.' },
+  { id:'apple', name:'Apple', emoji:'🍎', cat:'tech', website:'apple.com',
+    desc:'iPhone, Mac, iPad, Apple Watch and services.' },
+  { id:'trenitalia', name:'Trenitalia', emoji:'🚄', cat:'travel', website:'trenitalia.com',
+    desc:"Italy's national rail operator. High-speed and regional trains." },
+  { id:'justeat', name:'Just Eat', emoji:'🍔', cat:'food', website:'justeat.it',
+    desc:'Food delivery from local restaurants.' },
+  { id:'enel', name:'Enel', emoji:'⚡', cat:'energy', website:'enel.it',
+    desc:'Italian electricity and gas provider.' },
+  { id:'airbnb', name:'Airbnb', emoji:'🏡', cat:'travel', website:'airbnb.com',
+    desc:'Stays and experiences worldwide. Host your space too.' },
+  { id:'duolingo', name:'Duolingo', emoji:'🎓', cat:'tech', website:'duolingo.com',
+    desc:'Language learning app with short lessons.' },
+  { id:'spotify', name:'Spotify', emoji:'🎵', cat:'streaming', website:'spotify.com',
+    desc:'Music, podcasts and audiobooks in one app.' },
 ];
 
 /* ══════════════════════════════════════════════
-   PROMO CODES  (used by merchant.html)
+   PROMO CODES  (by merchant id)
+   Fields: code, disc, desc, expires
 ══════════════════════════════════════════════ */
 const EU_PROMO_CODES = {
   itabus: [
-    {
-      code: 'PRENOTA15',
-      disc: '−15%',
-      desc: '15% discount on any Itabus trip. Valid for all routes and departure dates. Enter at checkout on itabus.com.',
-      verified: true,
-      top: true,
-      expiring: false,
-      expires: 'No expiry',
-      uses: 1,
-    },
+    { code:'PRENOTA15', disc:'−15%',
+      desc:'15% discount on Itabus trips. Enter it at checkout on itabus.com.',
+      expires:'No expiry' },
   ],
-  // ── ADD MORE CODES BY MERCHANT ID ───────────
 };
 
 /* ══════════════════════════════════════════════
-   INVITE CODES  (used by merchant.html)
+   INVITE CODES  (by merchant id)
+   Fields: id, user, av, date, code, link, bonus, alsoBonus, votes:{ok,bad}
 ══════════════════════════════════════════════ */
-const EU_INVITE_CODES = {
-  itabus: [
-    // Community invite codes will appear here once users submit them
-  ],
-  // ── ADD MORE INVITE CODES BY MERCHANT ID ────
-};
+const EU_INVITE_CODES = {};
 
-/* ══════════════════════════════════════════════
-   MERCHANT DETAIL  (used by merchant.html header)
-══════════════════════════════════════════════ */
-const EU_MERCHANT_DETAIL = {
-  itabus: {
-    name: 'Itabus',
-    emoji: '🚌',
-    cat: 'travel',
-    verified: true,
-    featured: true,
-    desc: 'Italian intercity bus operator connecting Rome, Milan, Naples, Florence, Venice and 100+ other cities. Comfortable coaches, free Wi-Fi, USB charging. Book online and save.',
-    website: 'itabus.com',
-    totalCodes: 1,
-    inviteCodes: 0,
-    success: 97,
-  },
-  // ── ADD MORE MERCHANT DETAILS ────────────────
-};
+/* Real counts, computed from the lists above */
+function euCounts(id){
+  const promos  = (EU_PROMO_CODES[id]  || []).length;
+  const invites = (EU_INVITE_CODES[id] || []).length;
+  return { promos, invites, total: promos + invites };
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Esplora i codici — InviteBro</title>
-  <meta name="description" content="Trova un codice invito o sconto per il tuo negozio preferito. Codici verificati dalla community." />
+  <meta name="description" content="Trova un codice invito o sconto per il tuo negozio preferito. Codici condivisi dalla community." />
   <meta name="keywords" content="codice invito, codice referral, codice sconto, promo" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://invitebro.it/explore.html" />
@@ -188,8 +188,6 @@
   <span class="results-lbl"><strong id="result-count">0</strong> <span data-i18n="results_lbl"></span></span>
   <select class="sort-sel" id="sort-sel">
     <option value="popular" data-i18n="sort_popular"></option>
-    <option value="codes" data-i18n="sort_codes"></option>
-    <option value="newest" data-i18n="sort_newest"></option>
     <option value="alpha" data-i18n="sort_alpha"></option>
   </select>
 </div>
@@ -214,18 +212,17 @@ const LANGS = {
     page_title:'Explore Merchants — InviteBro',
     hero_label:'Earn · Community referral rewards',
     hero_h1:'Earn real rewards by sharing <em>your invite links</em>',
-    hero_sub:'Share your personal invite codes across 840+ verified brands. Every time a friend signs up through your link, you both earn — cash bonuses, credits, and exclusive perks.',
+    hero_sub:'Share your personal invite codes for the brands you use. When a friend signs up through your link, the brand may reward you both — check each brand\'s referral terms.',
     search_ph:'Search merchants, categories…',
     results_lbl:'merchants',
-    sort_popular:'Most codes', sort_codes:'Top rated', sort_newest:'Newest', sort_alpha:'A → Z',
+    sort_popular:'Most codes', sort_alpha:'A → Z',
     cat_all:'🌐 All', cat_fashion:'🛒 Fashion', cat_food:'🍕 Food', cat_travel:'✈️ Travel',
     cat_mobility:'🚗 Mobility', cat_fintech:'💳 Fintech', cat_gaming:'🎮 Gaming',
     cat_tech:'📱 Tech', cat_streaming:'🎬 Streaming', cat_energy:'⚡ Energy',
-    badge_verified:'Verified', badge_featured:'Featured', badge_new:'New',
-    stat_invites:'Invite codes', stat_promos:'Promo codes', stat_success:'Success rate',
-    best_code_lbl:'Best referral bonus',
-    view_all:'See invite codes →',
-    trust_community:'Community verified',
+    badge_featured:'Featured',
+    stat_invites:'Invite codes', stat_promos:'Promo codes',
+    best_code_lbl:'Promo code',
+    view_all:'See codes →',
     empty_title:'No merchants found', empty_sub:'Try a different search or category.',
   },
   it:{
@@ -233,18 +230,17 @@ const LANGS = {
     page_title:'Esplora Merchant — InviteBro',
     hero_label:'Guadagna · Premi referral della community',
     hero_h1:'Guadagna premi reali condividendo <em>i tuoi link di invito</em>',
-    hero_sub:'Condividi i tuoi codici personali su 840+ brand verificati. Ogni volta che un amico si registra tramite il tuo link, guadagnate entrambi — bonus in contanti, crediti e vantaggi esclusivi.',
+    hero_sub:'Condividi i tuoi codici invito personali per i brand che usi. Quando un amico si registra con il tuo link, il brand può premiare entrambi — controlla le condizioni referral di ogni brand.',
     search_ph:'Cerca merchant, categorie…',
     results_lbl:'merchant',
-    sort_popular:'Più codici', sort_codes:'Meglio valutati', sort_newest:'Più recenti', sort_alpha:'A → Z',
+    sort_popular:'Più codici', sort_alpha:'A → Z',
     cat_all:'🌐 Tutti', cat_fashion:'🛒 Moda', cat_food:'🍕 Food', cat_travel:'✈️ Viaggi',
     cat_mobility:'🚗 Mobilità', cat_fintech:'💳 Fintech', cat_gaming:'🎮 Gaming',
     cat_tech:'📱 Tech', cat_streaming:'🎬 Streaming', cat_energy:'⚡ Energia',
-    badge_verified:'Verificato', badge_featured:'In evidenza', badge_new:'Nuovo',
-    stat_invites:'Codici invito', stat_promos:'Codici promo', stat_success:'Successo',
-    best_code_lbl:'Miglior bonus referral',
-    view_all:'Vedi i codici invito →',
-    trust_community:'Verificato dalla community',
+    badge_featured:'In evidenza',
+    stat_invites:'Codici invito', stat_promos:'Codici promo',
+    best_code_lbl:'Codice promo',
+    view_all:'Vedi i codici →',
     empty_title:'Nessun merchant trovato', empty_sub:'Prova una ricerca o categoria diversa.',
   },
   ru:{
@@ -252,18 +248,17 @@ const LANGS = {
     page_title:'Магазины — InviteBro',
     hero_label:'Зарабатывайте · Реферальные бонусы сообщества',
     hero_h1:'Зарабатывайте реальные бонусы, делясь <em>инвайт-ссылками</em>',
-    hero_sub:'Делитесь своими персональными кодами в 840+ верифицированных брендах. Каждый раз, когда друг регистрируется по вашей ссылке, вы оба зарабатываете — деньги, кредиты и эксклюзивные бонусы.',
+    hero_sub:'Делитесь персональными инвайт-кодами брендов, которыми пользуетесь. Когда друг регистрируется по вашей ссылке, бренд может наградить вас обоих — смотрите условия реферальной программы бренда.',
     search_ph:'Поиск магазинов, категорий…',
     results_lbl:'магазинов',
-    sort_popular:'Больше кодов', sort_codes:'Лучший рейтинг', sort_newest:'Новые', sort_alpha:'А → Я',
+    sort_popular:'Больше кодов', sort_alpha:'А → Я',
     cat_all:'🌐 Все', cat_fashion:'🛒 Мода', cat_food:'🍕 Еда', cat_travel:'✈️ Путешествия',
     cat_mobility:'🚗 Транспорт', cat_fintech:'💳 Финтех', cat_gaming:'🎮 Игры',
     cat_tech:'📱 Технологии', cat_streaming:'🎬 Стриминг', cat_energy:'⚡ Энергетика',
-    badge_verified:'Проверено', badge_featured:'Рекомендуем', badge_new:'Новый',
-    stat_invites:'Инвайт-кодов', stat_promos:'Промокодов', stat_success:'Успешность',
-    best_code_lbl:'Лучший реферальный бонус',
-    view_all:'Смотреть инвайт-коды →',
-    trust_community:'Проверено сообществом',
+    badge_featured:'Рекомендуем',
+    stat_invites:'Инвайт-кодов', stat_promos:'Промокодов',
+    best_code_lbl:'Промокод',
+    view_all:'Смотреть коды →',
     empty_title:'Магазины не найдены', empty_sub:'Попробуйте другой запрос или категорию.',
   }
 };
@@ -271,54 +266,10 @@ const LANGS = {
 // ════════════════════════════════════════════
 // MERCHANT DATA
 // ════════════════════════════════════════════
-const MERCHANTS = [
-  ...EU_MERCHANTS,
-  {id:'zalando',name:'Zalando',emoji:'🛒',cat:'fashion',featured:true,verified:true,isNew:false,
-   desc:'Europe\'s largest online fashion platform. Clothing, shoes and accessories from 7,000+ brands with free returns.',
-   codes:12,invites:38,success:91,bestCode:'ZALA20IT',bestDisc:'−20%'},
-  {id:'deliveroo',name:'Deliveroo',emoji:'🍕',cat:'food',featured:false,verified:true,isNew:false,
-   desc:'Food delivery from your favourite local restaurants and chains. Fast delivery, live tracking, and exclusive deals.',
-   codes:8,invites:54,success:88,bestCode:'DELIV3FREE',bestDisc:'−€3'},
-  {id:'uber',name:'Uber',emoji:'🚗',cat:'mobility',featured:true,verified:true,isNew:false,
-   desc:'Rides, food delivery and package courier in one app. Available in 70+ countries. Invite friends for mutual bonuses.',
-   codes:4,invites:92,success:94,bestCode:'UBER-FIRST',bestDisc:'€5 off'},
-  {id:'revolut',name:'Revolut',emoji:'💳',cat:'fintech',featured:false,verified:true,isNew:true,
-   desc:'Global spending account with multi-currency support, instant transfers, and crypto exchange. No hidden fees.',
-   codes:3,invites:71,success:96,bestCode:'REV-PREMIUM',bestDisc:'3 mo free'},
-  {id:'booking',name:'Booking.com',emoji:'🏨',cat:'travel',featured:false,verified:true,isNew:false,
-   desc:'Book hotels, apartments and villas worldwide at the best prices. Free cancellation on most properties.',
-   codes:9,invites:22,success:82,bestCode:'BOOK15OFF',bestDisc:'−15%'},
-  {id:'dazn',name:'DAZN',emoji:'🎬',cat:'streaming',featured:false,verified:true,isNew:false,
-   desc:'Live and on-demand sports streaming. Football, F1, boxing, MMA and more. Watch on any device anytime.',
-   codes:5,invites:14,success:79,bestCode:'DAZN-SPORT2',bestDisc:'−30%'},
-  {id:'satispay',name:'Satispay',emoji:'💰',cat:'fintech',featured:false,verified:true,isNew:false,
-   desc:'Italian mobile payment app. Pay in stores, send money to friends, split bills. Cashback on everyday spending.',
-   codes:2,invites:48,success:97,bestCode:'SATI5BACK',bestDisc:'€5 back'},
-  {id:'steam',name:'Steam',emoji:'🎮',cat:'gaming',featured:false,verified:false,isNew:false,
-   desc:'The world\'s largest PC gaming platform. Buy, play and discuss over 50,000 games. Regular seasonal sales.',
-   codes:6,invites:8,success:71,bestCode:'STEAM10G',bestDisc:'−10%'},
-  {id:'apple',name:'Apple',emoji:'🍎',cat:'tech',featured:false,verified:true,isNew:false,
-   desc:'iPhone, Mac, iPad, Apple Watch and services. Student discounts and trade-in programmes available.',
-   codes:4,invites:5,success:93,bestCode:'APPLETV3M',bestDisc:'3 mo free'},
-  {id:'trenitalia',name:'Trenitalia',emoji:'🚄',cat:'travel',featured:false,verified:true,isNew:false,
-   desc:'Italy\'s national rail operator. High-speed Frecciarossa and regional trains across the whole country.',
-   codes:7,invites:18,success:85,bestCode:'TRENI15',bestDisc:'−15%'},
-  {id:'justeat',name:'Just Eat',emoji:'🍔',cat:'food',featured:false,verified:true,isNew:true,
-   desc:'Order food from thousands of local restaurants. Pizza, sushi, burgers and more delivered to your door.',
-   codes:5,invites:29,success:84,bestCode:'JUSTEAT5',bestDisc:'−€5'},
-  {id:'enel',name:'Enel',emoji:'⚡',cat:'energy',featured:false,verified:true,isNew:false,
-   desc:'Italy\'s leading energy provider. Switch to green electricity and natural gas with competitive rates and bill credits.',
-   codes:3,invites:22,success:89,bestCode:'ENEL-GREEN',bestDisc:'€50 credit'},
-  {id:'airbnb',name:'Airbnb',emoji:'🏡',cat:'travel',featured:true,verified:true,isNew:false,
-   desc:'Unique stays and experiences worldwide. From city apartments to countryside retreats. Host your space too.',
-   codes:6,invites:63,success:90,bestCode:'AIRBNB20',bestDisc:'−€20'},
-  {id:'duolingo',name:'Duolingo',emoji:'🎓',cat:'tech',featured:false,verified:true,isNew:true,
-   desc:'Learn languages for free. Bite-sized lessons in 40+ languages. Duolingo Plus removes ads and adds offline mode.',
-   codes:3,invites:31,success:92,bestCode:'DUO-PLUS1M',bestDisc:'1 mo free'},
-  {id:'spotify',name:'Spotify',emoji:'🎵',cat:'streaming',featured:false,verified:true,isNew:false,
-   desc:'Music, podcasts and audiobooks in one app. 100M+ tracks. Premium removes ads and enables offline listening.',
-   codes:4,invites:19,success:88,bestCode:'SPOT3MONTHS',bestDisc:'3 mo €0.99'},
-];
+const MERCHANTS = EU_MERCHANTS.map(m=>{
+  const c=euCounts(m.id);
+  return {...m, codes:c.promos, invites:c.invites, best:(EU_PROMO_CODES[m.id]||[])[0]||null};
+});
 
 // ════════════════════════════════════════════
 // STATE
@@ -381,8 +332,6 @@ function getFiltered(){
   if(state.cat!=='all') d=d.filter(m=>m.cat===state.cat);
   if(state.q){const q=state.q.toLowerCase(); d=d.filter(m=>m.name.toLowerCase().includes(q)||m.desc.toLowerCase().includes(q)||m.cat.toLowerCase().includes(q));}
   if(state.sort==='popular') d.sort((a,b)=>(b.codes+b.invites)-(a.codes+a.invites));
-  else if(state.sort==='codes') d.sort((a,b)=>b.success-a.success);
-  else if(state.sort==='newest') d.sort((a,b)=>b.isNew-a.isNew);
   else if(state.sort==='alpha') d.sort((a,b)=>a.name.localeCompare(b.name));
   d.sort((a,b)=>b.featured-a.featured);
   return d;
@@ -405,9 +354,7 @@ function renderGrid(){
     card.style.animationDelay=(i*.04)+'s';
 
     const badges=[];
-    if(m.verified) badges.push(`<span class="badge badge-verified">✓ ${t('badge_verified')}</span>`);
     if(m.featured) badges.push(`<span class="badge badge-featured">⭐ ${t('badge_featured')}</span>`);
-    if(m.isNew) badges.push(`<span class="badge badge-new">✦ ${t('badge_new')}</span>`);
 
     card.innerHTML=`
       <div class="card-band"></div>
@@ -422,16 +369,14 @@ function renderGrid(){
         <div class="card-stats">
           <div class="stat-cell"><div class="stat-val gold">${m.invites}</div><div class="stat-key">${t('stat_invites')}</div></div>
           <div class="stat-cell"><div class="stat-val rust">${m.codes}</div><div class="stat-key">${t('stat_promos')}</div></div>
-          <div class="stat-cell"><div class="stat-val sage">${m.success}%</div><div class="stat-key">${t('stat_success')}</div></div>
         </div>
-        <div class="best-code">
-          <div><div class="best-code-label">${t('best_code_lbl')}</div><div class="best-code-val">${m.bestCode}</div></div>
-          <div class="best-code-disc">${m.bestDisc}</div>
-        </div>
+        ${m.best?`<div class="best-code">
+          <div><div class="best-code-label">${t('best_code_lbl')}</div><div class="best-code-val">${m.best.code}</div></div>
+          <div class="best-code-disc">${m.best.disc}</div>
+        </div>`:''}
       </div>
       <div class="card-footer">
         <span class="view-all">${t('view_all')}</span>
-        <span class="trust-row">✓ ${t('trust_community')}</span>
       </div>`;
     grid.appendChild(card);
   });
